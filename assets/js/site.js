@@ -136,6 +136,7 @@
     'dl.more.all.text': 'Chaque version et ses notes, sur GitHub.',
     'dl.more.uninstall.text': 'Retirer le viewer et ses fichiers.',
     'dl.more.signing.text': 'Comment les versions sont construites et vérifiées.',
+    'dl.audience': 'Aurora Viewer donne accès à tout Second Life, y compris aux régions et contenus classés Modéré et Adulte, selon ce que permet votre compte.',
     'alt.world': 'Aurora Viewer dans un jardin sous les cerisiers, entre les tours d’une ville, avec les fenêtres Personnes, Contrôles, Lieux, Inventaire et Conversations ouvertes',
     'float.load': 'Chargement en parallèle',
     'float.load-sub': 'Textures et meshes décodés en arrière-plan',
