@@ -433,6 +433,7 @@ html:not(.no-js) .code pre[data-distro-panel]:not(.is-on) { display: none; }
 .req dd { margin: 0; text-align: right; }
 .more-sec { padding: 96px 0 112px; }
 .more-sec .ruled { margin-top: 20px; }
+.more-sec .audience { margin: 24px 0 0; color: var(--muted); font-size: 14.5px; }
 .opt { display: block; padding: 24px; color: var(--ink); }
 .feat > .opt:hover, .ruled > .opt:hover { background: var(--navy-3); color: var(--ink); }
 .opt b { display: block; font-weight: 600; }
