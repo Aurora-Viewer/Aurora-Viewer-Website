@@ -37,6 +37,7 @@
     skip: 'Aller au contenu',
     'nav.features': 'Fonctionnalités',
     'nav.news': 'Actualités',
+    'nav.attributions': 'Attributions',
     'nav.download': 'Télécharger',
     'nav.label': 'Navigation principale',
     'lang.label': 'Langue',
