@@ -118,16 +118,27 @@
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
         <div><h4 data-i18n="dl.win.smart.title">If Windows shows “Windows protected your PC”</h4><p data-i18n="dl.win.smart.text">Click <b>More info</b>, then <b>Run anyway</b>. The releases are not code-signed yet: <a href="/code-signing/">read our code signing policy</a>.</p></div>
       </div>
+
+      <h3 class="steps-title" data-i18n="dl.req">System requirements</h3>
+      <div class="spec">
+        <table>
+          <thead><tr><td></td><th scope="col" data-i18n="dl.spec.min">Minimum</th><th scope="col" data-i18n="dl.spec.rec">Recommended</th><th scope="col" data-i18n="dl.spec.rt">Ray tracing</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="dl.spec.level">Graphics level</th><td data-label="Minimum" data-i18n-label="dl.spec.min">Medium</td><td data-label="Recommended" data-i18n-label="dl.spec.rec">High</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt">Deluxe (RT)</td></tr>
+            <tr><th scope="row" data-i18n="dl.req.system">System</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.win.spec.os.min">Windows 10, 64-bit</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.win.spec.os.rec">Windows 11, 64-bit</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.win.spec.os.rec">Windows 11, 64-bit</td></tr>
+            <tr><th scope="row" data-i18n="dl.req.cpu">Processor</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.cpu.min">Intel Core <span class="nw">i5-8400</span> or AMD Ryzen 5 1600</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.spec.cpu.rec">Intel Core <span class="nw">i5-10400</span> or AMD Ryzen 5 3600</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.spec.cpu.rt">Intel Core <span class="nw">i7-12700</span> or AMD Ryzen 7 5700X</td></tr>
+            <tr><th scope="row" data-i18n="dl.spec.ram">Memory</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.ram.min">8 GB</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.spec.ram.rec">16 GB</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.spec.ram.rec">16 GB</td></tr>
+            <tr><th scope="row" data-i18n="dl.spec.gpu">Graphics card</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.gpu.min">NVIDIA GeForce GTX 1650, AMD Radeon RX 570, or a recent integrated GPU: AMD Radeon 780M, Intel Arc (Core Ultra)</td><td data-label="Recommended" data-i18n-label="dl.spec.rec">NVIDIA GeForce RTX 3060, AMD Radeon RX 6600 XT, Intel Arc A750</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.spec.gpu.rt">NVIDIA GeForce RTX 4070, AMD Radeon RX 7800 XT or better</td></tr>
+            <tr><th scope="row" data-i18n="dl.spec.vram">Video memory</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.vram.min">4 GB</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.spec.vram.rec">8 GB</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.spec.vram.rt">12 GB</td></tr>
+            <tr><th scope="row" data-i18n="dl.spec.disk">Storage</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.disk.min">25 GB free</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.spec.disk.rec">25 GB free, on an SSD</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.spec.disk.rec">25 GB free, on an SSD</td></tr>
+            <tr><th scope="row" data-i18n="dl.spec.net">Internet</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.net.all">Broadband</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.spec.net.all">Broadband</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.spec.net.all">Broadband</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="spec-note" data-i18n="dl.spec.note">At first launch, Aurora picks the graphics level that suits your computer: you can change it in Preferences › Graphics. The Ray tracing column is for the Deluxe (RT) level, which needs a card with hardware ray tracing.</p>
     </div>
 
     <aside class="dl-side">
-      <div class="side-card">
-        <h3 class="side-head" data-i18n="dl.req">Requirements</h3>
-        <dl class="req">
-          <div><dt data-i18n="dl.req.system">System</dt><dd data-i18n="dl.win.req.system">Windows 10 or 11, 64-bit</dd></div>
-          <div><dt data-i18n="dl.req.graphics">Graphics</dt><dd data-i18n="dl.win.req.graphics">A card with a Vulkan driver</dd></div>
-        </dl>
-      </div>
       <div class="side-card pad">
         <h3 data-i18n="upd.title">Updates in one click</h3>
         <p data-i18n="dl.win.updates">At launch, Aurora offers the new version, downloads it in the background, installs it and restarts your session. It tells you first whether your cache and settings are kept.</p>
@@ -200,18 +211,27 @@ tar -xzf <span data-dl-name="linux">Aurora-Viewer-v0.9.14-linux-x64.tar.gz</span
           <p data-i18n="dl.lin.3.text">To add it to your desktop’s menu with its icon, follow <a href="https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/docs/LINUX.md">the desktop entry steps</a>.</p>
         </li>
       </ol>
+
+      <h3 class="steps-title" data-i18n="dl.req">System requirements</h3>
+      <div class="spec">
+        <table>
+          <thead><tr><td></td><th scope="col" data-i18n="dl.spec.min">Minimum</th><th scope="col" data-i18n="dl.spec.rec">Recommended</th><th scope="col" data-i18n="dl.spec.rt">Ray tracing</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="dl.spec.level">Graphics level</th><td data-label="Minimum" data-i18n-label="dl.spec.min">Medium</td><td data-label="Recommended" data-i18n-label="dl.spec.rec">High</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt">Deluxe (RT)</td></tr>
+            <tr><th scope="row" data-i18n="dl.req.system">System</th><td colspan="3" data-i18n="dl.lin.spec.os">64-bit (x86-64), glibc 2.39 or later: Arch, CachyOS, Fedora 40+, Ubuntu 24.04+, Debian 13. X11 or Wayland.</td></tr>
+            <tr><th scope="row" data-i18n="dl.req.cpu">Processor</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.cpu.min">Intel Core <span class="nw">i5-8400</span> or AMD Ryzen 5 1600</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.spec.cpu.rec">Intel Core <span class="nw">i5-10400</span> or AMD Ryzen 5 3600</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.spec.cpu.rt">Intel Core <span class="nw">i7-12700</span> or AMD Ryzen 7 5700X</td></tr>
+            <tr><th scope="row" data-i18n="dl.spec.ram">Memory</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.ram.min">8 GB</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.spec.ram.rec">16 GB</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.spec.ram.rec">16 GB</td></tr>
+            <tr><th scope="row" data-i18n="dl.spec.gpu">Graphics card</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.gpu.min">NVIDIA GeForce GTX 1650, AMD Radeon RX 570, or a recent integrated GPU: AMD Radeon 780M, Intel Arc (Core Ultra)</td><td data-label="Recommended" data-i18n-label="dl.spec.rec">NVIDIA GeForce RTX 3060, AMD Radeon RX 6600 XT, Intel Arc A750</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.spec.gpu.rt">NVIDIA GeForce RTX 4070, AMD Radeon RX 7800 XT or better</td></tr>
+            <tr><th scope="row" data-i18n="dl.spec.vram">Video memory</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.vram.min">4 GB</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.spec.vram.rec">8 GB</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.spec.vram.rt">12 GB</td></tr>
+            <tr><th scope="row" data-i18n="dl.spec.disk">Storage</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.disk.min">25 GB free</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.spec.disk.rec">25 GB free, on an SSD</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.spec.disk.rec">25 GB free, on an SSD</td></tr>
+            <tr><th scope="row" data-i18n="dl.spec.net">Internet</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.net.all">Broadband</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.spec.net.all">Broadband</td><td data-label="Ray tracing" data-i18n-label="dl.spec.rt" data-i18n="dl.spec.net.all">Broadband</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="spec-note" data-i18n="dl.spec.note">At first launch, Aurora picks the graphics level that suits your computer: you can change it in Preferences › Graphics. The Ray tracing column is for the Deluxe (RT) level, which needs a card with hardware ray tracing.</p>
     </div>
 
     <aside class="dl-side">
-      <div class="side-card">
-        <h3 class="side-head" data-i18n="dl.req">Requirements</h3>
-        <dl class="req">
-          <div><dt data-i18n="dl.req.cpu">Processor</dt><dd data-i18n="dl.lin.req.cpu">64-bit PC (x86-64)</dd></div>
-          <div><dt data-i18n="dl.req.graphics">Graphics</dt><dd data-i18n="dl.lin.req.graphics">A Vulkan driver</dd></div>
-          <div><dt data-i18n="dl.req.system">System</dt><dd data-i18n="dl.lin.req.system">glibc 2.39 or later: Arch, CachyOS, Fedora 40+, Ubuntu 24.04+, Debian 13</dd></div>
-          <div><dt data-i18n="dl.req.desktop">Desktop</dt><dd data-i18n="dl.lin.req.desktop">X11 or Wayland</dd></div>
-        </dl>
-      </div>
       <div class="side-card pad">
         <h3 data-i18n="dl.updates">Updates</h3>
         <p data-i18n="dl.lin.updates">The viewer tells you when a new version is out. Extract the new archive as in step 2: your settings, cache and logs are kept.</p>
@@ -260,16 +280,23 @@ tar -xzf <span data-dl-name="linux">Aurora-Viewer-v0.9.14-linux-x64.tar.gz</span
           </div>
         </div>
       </div>
+
+      <h3 class="steps-title" data-i18n="dl.req">System requirements</h3>
+      <div class="spec">
+        <table>
+          <thead><tr><td></td><th scope="col" data-i18n="dl.spec.min">Minimum</th><th scope="col" data-i18n="dl.spec.rec">Recommended</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mac</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.mac.spec.mac.min">Apple Silicon M1 with 16 GB of memory</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.mac.spec.mac.rec">M2 Pro, M3 or later, with 16 GB</td></tr>
+            <tr><th scope="row" data-i18n="dl.req.system">System</th><td data-label="Minimum" data-i18n-label="dl.spec.min">macOS 13 Ventura</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.mac.spec.os.rec">The latest macOS</td></tr>
+            <tr><th scope="row" data-i18n="dl.spec.disk">Storage</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.disk.min">25 GB free</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.spec.disk.min">25 GB free</td></tr>
+            <tr><th scope="row" data-i18n="dl.spec.net">Internet</th><td data-label="Minimum" data-i18n-label="dl.spec.min" data-i18n="dl.spec.net.all">Broadband</td><td data-label="Recommended" data-i18n-label="dl.spec.rec" data-i18n="dl.spec.net.all">Broadband</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="spec-note" data-i18n="dl.mac.spec.note">Intel Macs are not supported. Ray tracing is not available on macOS yet.</p>
     </div>
 
     <aside class="dl-side">
-      <div class="side-card">
-        <h3 class="side-head" data-i18n="dl.req">Requirements</h3>
-        <dl class="req">
-          <div><dt data-i18n="dl.req.mac">Mac</dt><dd data-i18n="dl.mac.req.mac">Apple Silicon (M1 or later). Intel Macs are not supported.</dd></div>
-          <div><dt data-i18n="dl.req.system">System</dt><dd data-i18n="dl.mac.req.system">macOS 13 Ventura or later</dd></div>
-        </dl>
-      </div>
       <div class="side-card pad">
         <h3 data-i18n="dl.updates">Updates</h3>
         <p data-i18n="dl.mac.updates">The viewer tells you when a new version is out. Install the new disk image as in step 2: your settings, cache and logs are kept.</p>
