@@ -426,11 +426,15 @@ html:not(.no-js) .code pre[data-distro-panel]:not(.is-on) { display: none; }
 .side-card.pad p { margin: 6px 0 0; color: var(--ink-soft); font-size: 14.5px; }
 .side-card h3.side-head { padding: 16px 20px; border-bottom: 1px solid var(--hair); }
 .side-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.req { margin: 0; padding: 4px 20px 8px; font-size: 14.5px; }
-.req > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
-.req > div + div { border-top: 1px solid rgba(196, 181, 253, .08); }
-.req dt { color: var(--muted); }
-.req dd { margin: 0; text-align: right; }
+/* System requirements of the download page: one column per level, Steam style. */
+.spec { margin-top: 20px; overflow-x: auto; border: 1px solid var(--hair-strong); border-radius: 6px; background: var(--navy-2); }
+.spec table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+.spec th, .spec td { padding: 12px 16px; text-align: left; vertical-align: top; border-top: 1px solid rgba(196, 181, 253, .08); }
+.spec thead th, .spec thead td { border-top: 0; border-bottom: 1px solid var(--hair); color: var(--muted-dim); font: 12.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.spec tbody th { width: 22%; color: var(--muted); font-weight: 400; }
+.spec td { color: var(--ink-soft); }
+.spec .nw { white-space: nowrap; }
+.spec-note { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
 .more-sec { padding: 96px 0 112px; }
 .more-sec .ruled { margin-top: 20px; }
 .more-sec .audience { margin: 24px 0 0; color: var(--muted); font-size: 14.5px; }
@@ -595,6 +599,14 @@ html:not(.no-js) .code pre[data-distro-panel]:not(.is-on) { display: none; }
   .policy tbody tr:first-child { border-top: 0; }
   .policy th, .policy td { padding: 6px 16px; border-top: 0; }
   .policy td::before { content: attr(data-label); display: block; color: var(--muted-dim); font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  /* The requirements too: one block per line, each value under its level's name. */
+  .spec table, .spec tbody, .spec tr, .spec th, .spec td { display: block; }
+  .spec thead { display: none; }
+  .spec tbody tr { padding: 10px 0; border-top: 1px solid var(--hair); }
+  .spec tbody tr:first-child { border-top: 0; }
+  .spec th, .spec td { width: auto; padding: 4px 16px; border-top: 0; }
+  .spec tbody th { width: auto; color: var(--ink); font-weight: 600; }
+  .spec td[data-label]::before { content: attr(data-label); display: block; color: var(--muted-dim); font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 }
 @media (max-width: 440px) {
   .nav .brand span { display: none; }
