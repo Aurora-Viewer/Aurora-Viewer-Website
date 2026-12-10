@@ -1,6 +1,8 @@
 # Publishes the blog: the posts of the private Aurora-Viewer-Blog repository whose Published
 # switch is on become pages of /news/. A draft never leaves that repository, and this
 # workflow's log is public: the script does not print what may be a draft.
+# The blog repository starts it at each save (its Publish workflow). The schedule is a
+# safety net: GitHub runs it only a few times a day.
 name: Blog posts
 
 on:

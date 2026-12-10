@@ -84,12 +84,15 @@ To try the form without signing in, serve this folder on localhost and open
 `/admin/` in Chrome or Edge: **Work with Local Repository** edits a clone of the
 blog repository on your disk.
 
-The `Blog posts` workflow (`.github/workflows/blog-posts.yml`) runs every 15
-minutes: it reads that repository with a read-only deploy key (the
-`BLOG_DEPLOY_KEY` secret; without it the workflow does nothing), runs
-`.github/scripts/blog_posts.py` and commits what changed. Run it by hand from
-the Actions tab to skip the wait. The script writes, and removes when a post is
-no longer published:
+The `Blog posts` workflow (`.github/workflows/blog-posts.yml`) reads that
+repository with a read-only deploy key (the `BLOG_DEPLOY_KEY` secret; without it
+the workflow does nothing), runs `.github/scripts/blog_posts.py` and commits
+what changed. The blog repository starts it at each save of a post or a picture
+(its `Publish` workflow, with a token that can only start this repository's
+workflows): a published post is online a few minutes later. The schedule of the
+workflow is only a safety net, since GitHub runs a quarter-hour schedule of this
+repository a few times a day. It can also be run by hand from the Actions tab.
+The script writes, and removes when a post is no longer published:
 
 - `news/<post>/index.html`, one page per post, at the address of the post's file
   name. It takes the head, header and footer of `news/index.html`: change them
