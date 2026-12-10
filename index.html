@@ -27,7 +27,7 @@
 <script>document.documentElement.classList.remove('no-js');</script>
 <script src="/assets/js/site.js" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav nav-over">
@@ -37,10 +37,8 @@
       <span>Aurora Viewer</span>
     </a>
     <nav class="links" aria-label="Main" data-i18n-aria="nav.label">
-      <a href="#features" data-i18n="nav.features">Features</a>
-      <a href="#photo" data-i18n="nav.photo">Photo</a>
-      <a href="#create" data-i18n="nav.create">Creators</a>
-      <a href="#news" data-i18n="nav.news">News</a>
+      <a href="/features/" data-i18n="nav.features">Features</a>
+      <a href="/news/" data-i18n="nav.news">News</a>
       <a href="/attributions/" data-i18n="nav.attributions">Attributions</a>
     </nav>
     <div class="nav-end">
@@ -50,16 +48,6 @@
       </div>
       <a class="btn btn-line btn-sm social" href="https://discord.gg/TK4nbMGmKt" aria-label="Aurora Viewer on Discord" data-i18n-aria="discord.label"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span class="social-lbl">Discord</span></a>
       <a class="btn btn-line btn-sm social" href="https://github.com/Aurora-Viewer/Aurora-Viewer" aria-label="Aurora Viewer on GitHub" data-i18n-aria="gh.label"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="social-lbl">GitHub</span></a>
-      <div class="pop pop-menu">
-        <button type="button" class="btn btn-line btn-sm" aria-expanded="false" aria-controls="menu-community" data-pop><span data-i18n="menu.label">Community and support</span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button>
-        <div class="pop-panel" id="menu-community" hidden>
-          <a class="pop-item" href="https://discord.gg/TK4nbMGmKt"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span><b>Discord</b><span data-i18n="menu.discord">Talk with the team and the testers</span></span></a>
-          <a class="pop-item" href="https://feedback.aurora-viewer.org"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><span><b data-i18n="menu.feedback">Feedback board</b><span data-i18n="menu.feedback.sub">Suggest and vote for features</span></span></a>
-          <a class="pop-item" href="https://github.com/Aurora-Viewer/Aurora-Viewer/issues/new/choose"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 6V4M4 13h4M16 13h4M5 8l3 2M19 8l-3 2M5 19l3-2M19 19l-3-2"/></svg><span><b data-i18n="foot.bug">Report a bug</b><span data-i18n="menu.bug">Open a report on GitHub</span></span></a>
-          <a class="pop-item" href="https://github.com/Aurora-Viewer/Aurora-Viewer"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span><b>GitHub</b><span data-i18n="menu.gh">Source code, releases and work in progress</span></span></a>
-          <a class="pop-foot" href="/support/" data-i18n="menu.faq">Help and FAQ →</a>
-        </div>
-      </div>
       <a class="btn btn-primary btn-sm" href="/download/" data-i18n="nav.download">Download</a>
     </div>
   </div>
@@ -68,8 +56,8 @@
 <main id="main">
 
 <section id="top" class="hero">
-  <img class="hero-bg" src="/assets/img/world-1280.webp" srcset="/assets/img/world-1280.webp 1280w, /assets/img/world-2560.webp 2560w" sizes="100vw" width="2556" height="1369" fetchpriority="high"
-    alt="Aurora Viewer in a garden under cherry trees, between city towers, with the People, Controls, Places, Inventory and Conversations windows open" data-i18n-alt="alt.world">
+  <img class="hero-bg" src="/assets/img/world-1280.webp" srcset="/assets/img/world-1280.webp 1280w, /assets/img/world-2560.webp 2560w" sizes="100vw" width="2560" height="1369" fetchpriority="high"
+    alt="A snow-covered street in Second Life, seen in Aurora Viewer: an avatar from behind, trees hung with lights and shop fronts under the snow" data-i18n-alt="alt.world">
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
@@ -78,560 +66,32 @@
         <span data-release-date data-date="2026-11-29T22:33:03Z">November 29, 2026</span>
         <a href="https://github.com/Aurora-Viewer/Aurora-Viewer/releases/latest" data-release-link><span data-i18n="pill.notes">Release notes</span> →</a>
       </p>
-      <h1 class="display h1" data-i18n="hero.title">Second Life,<br>beautifully fast.</h1>
-      <p class="lead" data-i18n="hero.lead">A modern Second Life viewer, written in Rust. A Vulkan renderer, a calm interface, and the world you already know.</p>
+      <h1 class="display h1" data-i18n="hero.title">Rediscover<br>Second Life.</h1>
+      <p class="lead" data-i18n="hero.lead">A Second Life viewer written in Rust. A Vulkan renderer, a modern interface, and the world you already know.</p>
       <div id="download" class="cta">
         <a class="btn btn-primary btn-lg" href="/download/?os=windows"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5l5 -5"/><path d="M5 21h14"/></svg><span data-i18n="dl.windows">Download for Windows</span></a>
         <a class="btn btn-line btn-lg" href="/download/" data-i18n="dl.others">Linux and macOS</a>
       </div>
       <p class="meta"><span data-i18n="hero.systems">Windows 10 / 11 · Linux x86-64 · macOS Apple Silicon</span> · <span data-i18n="meta.license">Free and open source, GPLv3</span></p>
-      <ul class="hero-points">
-        <li><span class="ic teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></svg></span><span><b data-i18n="float.load">Parallel loading</b><span data-i18n="float.load-sub">Textures and meshes decoded in the background</span></span></li>
-        <li><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></svg></span><span><b data-i18n="float.photo">Photos up to 8K</b><span data-i18n="float.photo-sub">Filters, effects, isolation</span></span></li>
-      </ul>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="figures" role="region" aria-label="At a glance" data-i18n-aria="stats.label">
-      <div class="stat"><div class="n" data-i18n="stats.cores">Multi-core</div><p data-i18n="stats.threads">the work shared across your processor while the graphics card draws</p></div>
-      <div class="stat"><div class="n">≈ ½</div><p data-i18n="stats.vram">the video memory for the same textures</p></div>
-      <div class="stat"><div class="n" data-i18n="stats.instant">Instant</div><p data-i18n="stats.tp">teleports within a region, with no loading screen</p></div>
-      <div class="stat"><div class="n">Vulkan</div><p data-i18n="stats.vulkan">a renderer built for today's graphics cards</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="new" class="sec">
-  <div class="wrap">
-    <p class="eyebrow"><span class="chip violet" data-i18n="new.chip">New in 0.9.14</span></p>
-    <h2 class="display h2" data-i18n="new.title">Your own interface, a new inventory explorer and LiveMesh for Maya.</h2>
-    <div class="feat">
-      <div class="card scard"><span class="chip violet" data-i18n="new.badge">New</span><h3 data-i18n="new.ui.title">Your own interface</h3><p data-i18n="new.ui.text">Put any button or command on four bars, group them into blocks and drawers, save your interfaces and switch in one click, with undo.</p></div>
-      <div class="card scard"><span class="chip violet" data-i18n="new.badge">New</span><h3 data-i18n="new.inventory.title">An inventory like a file manager</h3><p data-i18n="new.inventory.text">The wide inventory gets Back and Forward, columns, filters, a preview pane, tabs, a split view and undo. Inspect and Area Search have a new 3D view.</p></div>
-      <div class="card scard"><span class="chip violet" data-i18n="new.badge">New</span><h3 data-i18n="new.maya.title">LiveMesh for Maya, a new AO</h3><p data-i18n="new.maya.text">LiveMesh works with Maya 2022 and later, and its Fit lab shows a garment on several bodies at once. The AO window is rebuilt with a 3D preview of your avatar.</p></div>
-      <div class="card scard"><span class="chip violet" data-i18n="new.badge">New</span><h3 data-i18n="new.light.title">Light, weather and voice</h3><p data-i18n="new.light.text">Sun and moon rays (experimental), motion blur and fog for Aurora Weather. Voice carries across region borders. NVIDIA DLSS is optional, in a viewer you build yourself.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="performance" class="sec">
-  <div class="wrap">
-    <div class="split perf">
-      <div>
-        <p class="eyebrow" data-i18n="perf.eyebrow">Performance</p>
-        <h2 class="display h2" data-i18n="perf.title">Built for every core of your machine.</h2>
-        <p class="lead" data-i18n="perf.lead">Aurora shares the work across your processor and hands the heavy lifting to your graphics card. While one frame is drawn, the next one is already being prepared.</p>
-        <div class="rows">
-          <div><h3 data-i18n="perf.m1.title">Arrive without a freeze</h3><p data-i18n="perf.m1.text">Textures and meshes decode in the background, straight into GPU memory. What you look at downloads first.</p></div>
-          <div><h3 data-i18n="perf.m2.title">Places you know, at once</h3><p data-i18n="perf.m2.text">Textures are cached on disk ready for the graphics card, in about half the video memory.</p></div>
-          <div><h3 data-i18n="perf.m3.title">It holds on</h3><p data-i18n="perf.m3.text">A network blip no longer logs you out: Aurora reconnects you right where you were.</p></div>
-          <div><h3 data-i18n="perf.m4.title">Made for today's hardware</h3><p data-i18n="perf.m4.text">Vulkan, Metal on macOS, the dedicated graphics card on a laptop, and AMD FSR 3.1 upscaling on every brand of card.</p></div>
-        </div>
-      </div>
-      <div class="card lanes">
-        <p class="lanes-label" data-i18n="perf.lanes">Who does what, side by side</p>
-        <dl>
-          <div><dt>main</dt><dd><b data-i18n="perf.l1.title">The world and the interface</b><span data-i18n="perf.l1.text">Prepares the next frame</span></dd></div>
-          <div><dt>render</dt><dd><b data-i18n="perf.l2.title">Drawing</b><span data-i18n="perf.l2.text">Draws the current frame, with two helpers</span></dd></div>
-          <div><dt>workers</dt><dd><b data-i18n="perf.l3.title">Frame helpers</b><span data-i18n="perf.l3.text">Share the big loops: poses, draw lists</span></dd></div>
-          <div><dt>background</dt><dd><b data-i18n="perf.l4.title">Decoding</b><span data-i18n="perf.l4.text">Textures and meshes, at low priority</span></dd></div>
-          <div><dt>network</dt><dd><b data-i18n="perf.l5.title">Downloads</b><span data-i18n="perf.l5.text">Many at once, more as your connection keeps up</span></dd></div>
-          <div><dt>GPU</dt><dd><b data-i18n="perf.l6.title">Visibility and drawing</b><span data-i18n="perf.l6.text">Thousands of objects in a handful of calls</span></dd></div>
-        </dl>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section id="features" class="sec">
-  <div class="wrap">
-    <p class="eyebrow" data-i18n="feat.eyebrow">Features</p>
-    <h2 class="display h2" data-i18n="feat.title">Everything you know, rebuilt for today.</h2>
-    <div class="feat feat-3">
-      <article class="card fcard">
-        <span class="ic-lg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/></svg></span>
-        <h3 data-i18n="feat.fast.title">Fast, and smooth</h3>
-        <p class="sub" data-i18n="feat.fast.sub">A viewer that keeps up with you.</p>
-        <ul class="ticks">
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.fast.1">Instant teleports within a region; the others show real progress</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.fast.2">Fewer hitches in a crowd, smoother avatars around you</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.fast.3">A full video memory no longer freezes the viewer, kept within your card's budget</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.fast.4">Your whole inventory loads in the background, right from login</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.fast.5">Avatars out of the cloud about three times sooner, your whole outfit worn at login</span></li>
-        </ul>
-      </article>
-      <article class="card fcard">
-        <span class="ic-lg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6"/></svg></span>
-        <h3 data-i18n="feat.picture.title">A sharper, richer picture</h3>
-        <p class="sub" data-i18n="feat.picture.sub">Modern light, without changing the look you know.</p>
-        <ul class="ticks">
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.picture.1">Ambient occlusion (GTAO) and sun contact shadows</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.picture.2">Clean shadows and highlights that hold still as you move</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.picture.3">Graphics levels matched to your machine at first launch</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.picture.4">PBR terrain, and the Legacy Viewer's HDR switch for those who prefer the older look</span></li>
-        </ul>
-      </article>
-      <article class="card fcard">
-        <span class="ic-lg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg></span>
-        <h3 data-i18n="feat.sl.title">The Second Life you know</h3>
-        <p class="sub" data-i18n="feat.sl.sub">Same world, same rules, nothing to relearn.</p>
-        <ul class="ticks">
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.sl.1">PBR and legacy materials, EEP skies, mirrors, water and glow</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.sl.2">Voice with noise suppression, IMs, groups and a searchable history</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.sl.3">Shape and clothing editors, gestures, a built-in AO and your own sky and water</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.sl.4">RLVa, opt-in, for the experiences and outfits that rely on it</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.sl.5">Portals you open and walk through, shared with your friends</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.sl.6">Mouselook with a free cursor on Alt, and the crosshair you choose</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.sl.7">OpenSim grids and the Hypergrid, with a grid manager and an avatar baked where the grid does not bake</span></li>
-        </ul>
-      </article>
-      <article class="card fcard">
-        <span class="ic-lg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 6l8 0"/><path d="M16 6l4 0"/><path d="M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 12l2 0"/><path d="M10 12l10 0"/><path d="M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 18l11 0"/><path d="M19 18l1 0"/></svg></span>
-        <h3 data-i18n="feat.ui.title">An interface made for today</h3>
-        <p class="sub" data-i18n="feat.ui.sub">Flat, calm and readable, arranged your way.</p>
-        <ul class="ticks">
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.ui.6">In fifteen languages, from English, French and Japanese (日本語) to German, Spanish and Chinese, following your system language</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.ui.1">Glass island bars and a notification center with history</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.ui.2">One search for residents, places, events, groups and classifieds</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.ui.3">An inventory that widens into an explorer, and a second one beside it</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.ui.4">Immersive mode: the whole interface hidden but the chat</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.ui.5">Your outfits sorted in folders, right from Appearance</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.ui.8">The Legacy Viewer’s toolbar buttons, all there: Quick preferences, a web browser, the voice controls</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.ui.7">Your friends' name tags in their colour, and an L$ balance you can hide while you stream</span></li>
-        </ul>
-      </article>
-      <article class="card fcard">
-        <span class="ic-lg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10"/><path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2"/></svg></span>
-        <h3 data-i18n="feat.chat.title">Conversations your way</h3>
-        <p class="sub" data-i18n="feat.chat.sub">Chat that shows what matters, and stays out of the way.</p>
-        <ul class="ticks">
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.chat.1">Pop a conversation out, or drag it into its own window</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.chat.2">Previews for pictures, Bluesky and X posts, and videos that play right in the conversation</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.chat.3">A GIF picker with your own free GIPHY or KLIPY key</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.chat.4">A spell checker, @mentions, and gestures completed as you type</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.chat.5">A thumbnail per conversation beside the chat bar, bubbles above heads if you like</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.chat.6">Arabic and Hebrew read right to left, and L$ payments show as a card</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.chat.7">Multi-line messages, your script errors in nearby chat, and typing dots on pictures</span></li>
-        </ul>
-      </article>
-      <article class="card fcard">
-        <span class="ic-lg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M10 16.5l2 -3l2 3m-2 -3v-2l3 -1m-6 0l3 1"/><path d="M11.5 7.5a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/></svg></span>
-        <h3 data-i18n="feat.a11y.title">Made for every eye</h3>
-        <p class="sub" data-i18n="feat.a11y.sub">Settings that help, gathered on one page.</p>
-        <ul class="ticks">
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.a11y.1">An Accessibility page, one click away from the login screen</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.a11y.2">A high-contrast palette and the OpenDyslexic font</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.a11y.3">Your own accent, background and text colours, kept readable</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.a11y.4">Volume sliders that follow your ear</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-i18n="feat.a11y.5">Text up to twice its size</span></li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="card update">
-      <span class="ic-lg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg></span>
-      <div class="update-text">
-        <h3 data-i18n="upd.title">Updates in one click</h3>
-        <p data-i18n="upd.text">On Windows, at launch, Aurora offers the new version, downloads it in the background, installs it and restarts your session. Before you agree, it tells you whether your cache and settings are kept.</p>
-      </div>
-      <ul class="update-steps">
-        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 18a3.5 3.5 0 0 0 0 -7h-1a5 4.5 0 0 0 -11 -2a4.6 4.4 0 0 0 -2.1 8.4"/><path d="M12 13l0 9"/><path d="M9 19l3 3l3 -3"/></svg><span data-i18n="upd.1">Downloaded in the background</span></li>
-        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06"/><path d="M15 19l2 2l4 -4"/></svg><span data-i18n="upd.2">Checked against its published hash</span></li>
-        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg><span data-i18n="upd.3">Rolled back if anything goes wrong</span></li>
-      </ul>
-    </div>
-
-    <div class="gallery">
-      <figure>
-        <div class="frame"><img src="/assets/img/build-land-1280.webp" srcset="/assets/img/build-land-1280.webp 1280w, /assets/img/build-land-2560.webp 2560w" sizes="(max-width: 980px) 100vw, 590px" width="2558" height="1371" loading="lazy"
-          alt="Building in Aurora: the Transform panel next to a selected box, with the About Land, Region / Estate, profile and voice windows" data-i18n-alt="alt.build"></div>
-        <figcaption data-i18n="gal.build"><b>Build and run your land.</b> Precise transforms, About Land, a complete Region / Estate window and rich profiles.</figcaption>
-      </figure>
-      <figure>
-        <div class="frame"><img src="/assets/img/login-1280.webp" srcset="/assets/img/login-1280.webp 1280w, /assets/img/login-2560.webp 2560w" sizes="(max-width: 980px) 100vw, 590px" width="2558" height="1375" loading="lazy"
-          alt="The Aurora login screen under an aurora, with two avatar accounts side by side and the news" data-i18n-alt="alt.login"></div>
-        <figcaption data-i18n="gal.login"><b>A new login.</b> Several avatars side by side, with your last place and the latest news.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section id="photo" class="sec">
-  <div class="wrap">
-    <div class="photo-head">
-      <div>
-        <p class="eyebrow" data-i18n="photo.eyebrow">Photo mode</p>
-        <h2 class="display h2" data-i18n="photo.title">A camera in your hands.</h2>
-      </div>
-      <p class="lead" data-i18n="photo.lead">The photo mode opens full screen under a real viewfinder: autofocus that finds faces, lens rings for focal length, aperture and exposure, and a live histogram. Frame, focus, shoot.</p>
-    </div>
-
-    <!-- The viewfinder as captured; .vf-lock sits on its green AF point (in % of the picture) and pulses like a focus lock. -->
-    <div class="vf" data-observe>
-      <img class="vf-photo" src="/assets/img/viewfinder-1280.webp" srcset="/assets/img/viewfinder-1280.webp 1280w, /assets/img/viewfinder-2560.webp 2560w" sizes="(max-width: 1224px) 100vw, 1136px" width="2559" height="1370" loading="lazy"
-        alt="The Aurora viewfinder: rule of thirds, the autofocus point locked on an avatar's face, the camera pad, the focal ring and the exposure readouts" data-i18n-alt="alt.photo">
-      <span class="vf-lock" style="left: 45.92%; top: 22.99%; width: 7.93%; height: 18.1%" aria-hidden="true"></span>
-    </div>
-
-    <div class="grid3 photo-feats">
-      <div class="pf">
-        <span class="ic teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 12a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M12 3l0 2"/><path d="M3 12l2 0"/><path d="M12 19l0 2"/><path d="M19 12l2 0"/></svg></span>
-        <div><h3 data-i18n="photo.af.title">Autofocus that finds faces</h3><p data-i18n="photo.af.text">AF-S, AF-C or manual. On an avatar, the focus locks between the eyes and follows them.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M3.6 15h10.55"/><path d="M6.551 4.938l3.26 10.034"/><path d="M17.032 4.636l-8.535 6.201"/><path d="M20.559 14.51l-8.535 -6.201"/><path d="M12.257 20.916l3.261 -10.034"/></svg></span>
-        <div><h3 data-i18n="photo.rings.title">Lens rings</h3><p data-i18n="photo.rings.text">Focal length, aperture and exposure on rings you drag, or on the mouse wheel.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 8h.01"/><path d="M6 13l2.644 -2.644a1.21 1.21 0 0 1 1.712 0l3.644 3.644"/><path d="M13 13l1.644 -1.644a1.21 1.21 0 0 1 1.712 0l1.644 1.644"/><path d="M3 7v-2a2 2 0 0 1 2 -2h2"/><path d="M3 17v2a2 2 0 0 0 2 2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M17 21h2a2 2 0 0 0 2 -2v-2"/></svg></span>
-        <div><h3 data-i18n="photo.dof.title">Real depth of field</h3><p data-i18n="photo.dof.text">On by default, with focus peaking in manual focus to see exactly what is sharp.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656"/><path d="M6.343 17.657l-1.414 1.414"/><path d="M6.343 6.343l-1.414 -1.414"/><path d="M17.657 6.343l1.414 -1.414"/><path d="M17.657 17.657l1.414 1.414"/><path d="M4 12h-2"/><path d="M12 4v-2"/><path d="M20 12h2"/><path d="M12 20v2"/></svg></span>
-        <div><h3 data-i18n="photo.light.title">Light under control</h3><p data-i18n="photo.light.text">A live histogram, exposure lock, and a level to keep the horizon straight, or tilt it.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2"/><path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg></span>
-        <div><h3 data-i18n="photo.res.title">Up to 8K</h3><p data-i18n="photo.res.text">4K by default, in PNG, JPEG or BMP, to your disk, your inventory or your profile feed.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 12l3 2"/><path d="M12 7v5"/></svg></span>
-        <div><h3 data-i18n="photo.cam.title">Free camera, self-timer</h3><p data-i18n="photo.cam.text">Orbit, free or first person, and a 2 or 10 second timer to get into your pose.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M8 16a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2"/><path d="M3 7v-2a2 2 0 0 1 2 -2h2"/><path d="M3 17v2a2 2 0 0 0 2 2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M17 21h2a2 2 0 0 0 2 -2v-2"/></svg></span>
-        <div><h3 data-i18n="photo.isolate.title">Isolate your subject</h3><p data-i18n="photo.isolate.text">Your avatar alone, or the avatars and objects you click, on a transparent background: a PNG ready to use, soft hair included.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.58 13.79c.27 .68 .42 1.43 .42 2.21c0 1.77 -.77 3.37 -2 4.46a5.93 5.93 0 0 1 -4 1.54c-3.31 0 -6 -2.69 -6 -6c0 -2.76 1.88 -5.1 4.42 -5.79"/><path d="M17.58 10.21c2.54 .69 4.42 3.03 4.42 5.79c0 3.31 -2.69 6 -6 6a5.93 5.93 0 0 1 -4 -1.54"/><path d="M6 8a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/></svg></span>
-        <div><h3 data-i18n="photo.looks.title">66 filters and effects</h3><p data-i18n="photo.looks.text">The Legacy Viewer's 30 filters and 36 of Aurora's own, from film grain to VHS. Stack up to six, each with its strength and its own sliders, and compare before and after.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-8 4l8 4l8 -4l-8 -4"/><path d="M4 12l8 4l8 -4"/><path d="M4 16l8 4l8 -4"/></svg></span>
-        <div><h3 data-i18n="photo.depth.title">Effects that see depth</h3><p data-i18n="photo.depth.text">A haze that grows with distance, a true 3D miniature, a blurred background, the subject standing out. And your own .cube LUTs from Lightroom or Resolve.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4l2 1l2 -1"/><path d="M12 2v6.5l3 1.72"/><path d="M17.928 6.268l.134 2.232l1.866 1.232"/><path d="M20.66 7l-5.629 3.25l.01 3.458"/><path d="M19.928 14.268l-1.866 1.232l-.134 2.232"/><path d="M20.66 17l-5.629 -3.25l-2.99 1.738"/><path d="M14 20l-2 -1l-2 1"/><path d="M12 22v-6.5l-3 -1.72"/><path d="M6.072 17.732l-.134 -2.232l-1.866 -1.232"/><path d="M3.34 17l5.629 -3.25l-.01 -3.458"/><path d="M4.072 9.732l1.866 -1.232l.134 -2.232"/><path d="M3.34 7l5.629 3.25l2.99 -1.738"/></svg></span>
-        <div><h3 data-i18n="photo.freeze.title">Freeze the world</h3><p data-i18n="photo.freeze.text">Every avatar, animation and moving thing holds still while your camera stays free, to line up the perfect angle on a pose.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4z"/></svg></span>
-        <div><h3 data-i18n="photo.presets.title">Camera presets</h3><p data-i18n="photo.presets.text">Save a whole shot by name and bring it back in one click: where the camera stands, the lens, the filters and the light.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464"/><path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615"/><path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664"/><path d="M3 3l18 18"/></svg></span>
-        <div><h3 data-i18n="photo.quiet.title">Quiet snapshots</h3><p data-i18n="photo.quiet.text">The shutter is heard around you and your avatar strikes the snapshot pose, as in the Legacy Viewer. One switch keeps both quiet.</p></div>
-      </div>
-    </div>
-
-    <figure class="looks">
-      <div class="frame"><img src="/assets/img/photo-looks.webp" width="1600" height="900" loading="lazy"
-        alt="The photo mode's filter panel: three effects stacked (silver black and white, old lens, glitch), the glitch's sliders, and the Aurora tab with its sections" data-i18n-alt="alt.looks"></div>
-      <figcaption class="cap" data-i18n="photo.looks.cap">Three effects stacked, live in the viewfinder, each with its own sliders.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="sky" class="sec">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="eyebrow"><span data-i18n="sky.eyebrow">Night sky</span></p>
-        <h2 class="display h2" data-i18n="sky.title">The real stars, right above you.</h2>
-        <p class="lead" data-i18n="sky.lead">The 8,920 stars you can see with the naked eye, in their true places and colours, and the Milky Way. The sky turns with the region’s day and follows today’s season. Choose where on Earth you look up from, from Paris to Sydney, and how bright the stars shine.</p>
-      </div>
-      <div class="side-shot">
-        <div class="frame"><img src="/assets/img/win-night-sky.webp" width="1116" height="717" loading="lazy"
-          alt="The Sky and environment tab of Preferences: the night sky's place, its latitude and the stars' brightness" data-i18n-alt="alt.sky"></div>
-        <p class="cap" data-i18n="sky.cap">Preferences › Graphics › Sky and environment, also in Personal Lighting. The Legacy Viewer’s random stars stay one click away.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="create" class="sec">
-  <div class="wrap">
-    <div class="photo-head">
-      <div>
-        <p class="eyebrow" data-i18n="create.eyebrow">Creator tools</p>
-        <h2 class="display h2" data-i18n="create.title">Make it, see it, before you upload it.</h2>
-      </div>
-      <p class="lead" data-i18n="create.lead">Your Blender mesh shows in the viewer while you edit it, a poser sets up your photos joint by joint, and the build tools stay out of your way.</p>
-    </div>
-
-    <!-- Screenshots of LiveMesh and the poser will go here, between the heading and the list. -->
-
-    <div class="grid3 photo-feats">
-      <div class="pf">
-        <span class="ic teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14a6 5 0 1 0 12 0a6 5 0 1 0 -12 0"/><path d="M14 14a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M3 16l9 -6.5"/><path d="M6 9h9"/><path d="M13 5l5.65 5"/></svg></span>
-        <div><h3 data-i18n="create.live.title">LiveMesh</h3><p data-i18n="create.live.text">Edit in Blender and see it at once, with nothing uploaded. Rigged meshes follow your own avatar. The plug-in ships with the viewer and installs itself, with an SL / Bento starter rig and an import with its LODs prepared.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12l0 9"/><path d="M12 12l-8 -4.5"/></svg></span>
-        <div><h3 data-i18n="create.objects.title">Objects and linksets</h3><p data-i18n="create.objects.text">Static meshes become local objects: place them on the ground, move, rotate, resize, attach them to your body or HUD, and detach them.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M5 20l5 -.5l1 -2"/><path d="M18 20v-5h-5.5l2.5 -6.5l-5.5 1l1.5 2"/></svg></span>
-        <div><h3 data-i18n="create.poser.title">A poser for photos</h3><p data-i18n="create.poser.text">Pose yourself, your animesh or nearby avatars who agree to it, joint by joint. Save poses to a library, export BVH, or import them as an animation.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a3 3 0 0 1 3 3a3 3 0 1 1 -2.12 5.122l-4.758 4.758a3 3 0 1 1 -5.117 2.297l0 -.177l-.176 0a3 3 0 1 1 2.298 -5.115l4.758 -4.758a3 3 0 0 1 2.12 -5.122l-.005 -.005"/></svg></span>
-        <div><h3 data-i18n="create.ik.title">IK workbench</h3><p data-i18n="create.ik.text">Reusable pose projects that keep chosen bones on their targets, with contacts that compatible viewers apply to nearby avatars.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.414 10l-7.383 7.418a2.091 2.091 0 0 0 0 2.967a2.11 2.11 0 0 0 2.976 0l7.407 -7.385"/><path d="M18.121 15.293l2.586 -2.586a1 1 0 0 0 0 -1.414l-7.586 -7.586a1 1 0 0 0 -1.414 0l-2.586 2.586a1 1 0 0 0 0 1.414l7.586 7.586a1 1 0 0 0 1.414 0"/></svg></span>
-        <div><h3 data-i18n="create.build.title">Build tools</h3><p data-i18n="create.build.text">A compact editor you arrange yourself, larger material previews, a live preview of the prim you create, and outlines that stay while you move. Snap to objects, or place on any surface with a hologram of where it lands.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M16 16l-2.5 -2.5"/><path d="M3 7v-2a2 2 0 0 1 2 -2h2"/><path d="M3 17v2a2 2 0 0 0 2 2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M17 21h2a2 2 0 0 0 2 -2v-2"/></svg></span>
-        <div><h3 data-i18n="create.area.title">Area search</h3><p data-i18n="create.area.text">Find the objects rezzed around you as you type: name, owner, creator, group or UUID, in the parcel or the regions next door. Filter, sort, then inspect, zoom to or copy.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"/></svg></span>
-        <div><h3 data-i18n="create.particles.title">Particle editor</h3><p data-i18n="create.particles.text">Shape a particle effect on your prim and watch it live, then put the matching script into it. No llParticleSystem written by hand.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M4 17l5 1l.75 -1.5"/><path d="M15 21v-4l-4 -3l1 -6"/><path d="M7 12v-3l5 -1l3 3l3 1"/></svg></span>
-        <div><h3 data-i18n="create.anims.title">Animation explorer</h3><p data-i18n="create.anims.text">See which object or resident plays an animation on you, preview it on a stand-in, then stop it, revoke the object's permissions or block it.</p></div>
-      </div>
-      <div class="pf">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M6 4v4"/><path d="M6 12v8"/><path d="M10 16a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M12 4v10"/><path d="M12 18v2"/><path d="M16 7a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M18 4v1"/><path d="M18 9v11"/></svg></span>
-        <div><h3 data-i18n="create.menus.title">Menus your way</h3><p data-i18n="create.menus.text">Arrange the right-click menus of objects, land, avatars, attachments and HUDs, and edit an object's properties from its profile.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="yours" class="sec">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="eyebrow" data-i18n="yours.eyebrow">Your way</p>
-        <h2 class="display h2" data-i18n="yours.title">New interface, or the one you know. Window by window.</h2>
-        <p class="lead" data-i18n="yours.lead">Prefer the layout you know? Every redesigned window keeps its Legacy version one click away.</p>
-      </div>
-      <div class="side-shot">
-        <div class="frame"><img src="/assets/img/win-preferences.webp" width="1116" height="717" loading="lazy"
-          alt="The Aurora page of Preferences, with an Aurora or Legacy choice for each redesigned window" data-i18n-alt="alt.prefs"></div>
-        <p class="cap" data-i18n="yours.cap">Preferences › Aurora: one choice per window, or all at once.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="tour" class="sec">
-  <div class="wrap">
-    <p class="eyebrow" data-i18n="tour.eyebrow">A closer look</p>
-    <h2 class="display h2" data-i18n="tour.title">Windows that feel like home.</h2>
-    <div class="tour" data-tour>
-      <div class="tour-tabs" role="tablist" aria-label="Windows" data-i18n-aria="tour.label">
-        <button type="button" role="tab" id="tt-conv" aria-controls="tp-conv" aria-selected="true" data-tab="conv">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1"/></svg>
-          <span data-i18n="tour.conv">Conversations</span>
-        </button>
-        <button type="button" role="tab" id="tt-notif" aria-controls="tp-notif" aria-selected="false" tabindex="-1" data-tab="notif">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg>
-          <span data-i18n="tour.notif">Notifications</span>
-        </button>
-        <button type="button" role="tab" id="tt-inv" aria-controls="tp-inv" aria-selected="false" tabindex="-1" data-tab="inv">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></svg>
-          <span data-i18n="tour.inv">Inventory</span>
-        </button>
-        <button type="button" role="tab" id="tt-places" aria-controls="tp-places" aria-selected="false" tabindex="-1" data-tab="places">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0"/></svg>
-          <span data-i18n="tour.places">Places</span>
-        </button>
-        <button type="button" role="tab" id="tt-search" aria-controls="tp-search" aria-selected="false" tabindex="-1" data-tab="search">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg>
-          <span data-i18n="tour.search">Search</span>
-        </button>
-        <button type="button" role="tab" id="tt-monitor" aria-controls="tp-monitor" aria-selected="false" tabindex="-1" data-tab="monitor">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M13.41 10.59l2.59 -2.59"/><path d="M7 12a5 5 0 0 1 5 -5"/></svg>
-          <span data-i18n="tour.monitor">Resource monitor</span>
-        </button>
-      </div>
-      <div class="tour-stage">
-        <div class="tour-bg" aria-hidden="true"></div>
-        <div class="tour-panel is-on" role="tabpanel" id="tp-conv" aria-labelledby="tt-conv">
-          <img src="/assets/img/win-conversations.webp" width="765" height="476" loading="lazy" alt="The Conversations window: a private chat with bubbles and a teleport offer as a card" data-i18n-alt="alt.conv">
-          <p data-i18n="tour.conv.text">Conversations like a messenger: bubbles, pictures, and teleport offers or gifts right in the thread.</p>
-        </div>
-        <div class="tour-panel" role="tabpanel" id="tp-notif" aria-labelledby="tt-notif" hidden>
-          <img src="/assets/img/win-notification-center.webp" width="408" height="388" loading="lazy" alt="The notification center unrolled from the bell, with a teleport offer and a simulator notice" data-i18n-alt="alt.notif">
-          <p data-i18n="tour.notif.text">A notification center that unrolls from the bell, with the history of everything you missed.</p>
-        </div>
-        <div class="tour-panel" role="tabpanel" id="tp-inv" aria-labelledby="tt-inv" hidden>
-          <img src="/assets/img/win-inventory.webp" width="1238" height="689" loading="lazy" alt="The inventory widened into an explorer, with folders, item rights and a detail pane" data-i18n-alt="alt.inv">
-          <p data-i18n="tour.inv.text">An inventory that widens into an explorer: folders, details, filters and each item's rights at a glance.</p>
-        </div>
-        <div class="tour-panel" role="tabpanel" id="tp-places" aria-labelledby="tt-places" hidden>
-          <img src="/assets/img/win-places.webp" width="1125" height="626" loading="lazy" alt="The Places window: landmarks and visited places in one list, with a preview of the selected place" data-i18n-alt="alt.places">
-          <p data-i18n="tour.places.text">Favourites, landmarks and history in one list, with a preview of each place.</p>
-        </div>
-        <div class="tour-panel" role="tabpanel" id="tp-search" aria-labelledby="tt-search" hidden>
-          <img src="/assets/img/win-search.webp" width="1037" height="679" loading="lazy" alt="The Search window: one field, type chips, rating filters and the details beside the results" data-i18n-alt="alt.search">
-          <p data-i18n="tour.search.text">One search for residents, places, events, groups and classifieds, with the details beside the results.</p>
-        </div>
-        <div class="tour-panel" role="tabpanel" id="tp-monitor" aria-labelledby="tt-monitor" hidden>
-          <img src="/assets/img/win-performance.webp" width="1179" height="756" loading="lazy" alt="The resource monitor: processor, graphics card, memory, network and disk, with the frame time split by task" data-i18n-alt="alt.monitor">
-          <p data-i18n="tour.monitor.text">A resource monitor that shows where every millisecond, megabyte and kilobit goes.</p>
-        </div>
-      </div>
-      <div class="tour-progress" aria-hidden="true"><span></span></div>
-    </div>
-  </div>
-</section>
-
-<section id="roadmap" class="sec">
-  <div class="wrap">
-    <p class="eyebrow" data-i18n="road.eyebrow">Roadmap</p>
-    <h2 class="display h2" data-i18n="road.title">On the way.</h2>
-    <div class="feat">
-      <div class="card scard"><span class="chip" data-i18n="soon">Soon</span><h3 data-i18n="road.water.title">Livelier water, finished</h3><p data-i18n="road.water.text">Waves, foam, caustics and wakes out of their experimental stage.</p></div>
-      <div class="card scard"><span class="chip" data-i18n="soon">Soon</span><h3 data-i18n="road.updates.title">One-click updates on Mac</h3><p data-i18n="road.updates.text">Windows and Linux install their updates in place; on the Mac the viewer still points to the new release.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="news" class="sec">
-  <div class="wrap">
-    <div class="sec-top">
-      <div>
-        <p class="eyebrow" data-i18n="news.eyebrow">News</p>
-        <h2 class="display h2" data-i18n="news.title">The latest from Aurora.</h2>
-      </div>
-      <a class="btn btn-line" href="https://github.com/Aurora-Viewer/Aurora-Viewer/releases" data-i18n="news.all">All release notes</a>
-    </div>
-    <div class="news" data-news>
-      <a class="nrow" href="https://github.com/Aurora-Viewer/Aurora-Viewer/releases/tag/v0.9.14"><time datetime="2026-11-29">November 29, 2026</time><div class="nbody"><h3>Aurora 0.9.14: your own interface, a new inventory explorer and a new Inspect</h3><p>Arrange the interface your way, browse your inventory like files and read Inspect at a glance. Versions before 0.9.14 must update, within 48 hours. The cache is cleared once; your settings are kept.</p></div><span class="more" aria-hidden="true">→</span></a>
-      <article class="nrow"><time datetime="2026-11-29">November 29, 2026</time><div class="nbody"><h3>Creators, avatars and voice</h3><p>LiveMesh for Maya and its Fit lab, a rebuilt AO window, location and rotation keys, voice across region borders, and your Firestorm lists can be imported.</p></div></article>
-      <article class="nrow"><time datetime="2026-11-29">November 29, 2026</time><div class="nbody"><h3>Light, weather and credits</h3><p>Sun and moon rays, motion blur, street fog and December snow. Ported files carry their authors’ copyright notices, listed on the Attributions page.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<section id="community" class="sec">
-  <div class="wrap">
-    <p class="eyebrow" data-i18n="open.eyebrow">Open source</p>
-    <h2 class="display h2" data-i18n="open.title">Built in the open, with its residents.</h2>
-    <div class="grid3">
-      <div class="card ocard">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21h-9a3 3 0 0 1 -3 -3v-1h10v2a2 2 0 0 0 4 0v-14a2 2 0 1 1 2 2h-2m2 -4h-11a3 3 0 0 0 -3 3v11"/><path d="M9 7l4 0"/><path d="M9 11l4 0"/></svg></span>
-        <h3 data-i18n="open.gpl.title">Free, under the GPLv3</h3>
-        <p data-i18n="open.gpl.text">Read the code, build it yourself, and keep it free for everyone.</p>
-      </div>
-      <div class="card ocard">
-        <span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg></span>
-        <h3 data-i18n="open.rust.title">Written in Rust</h3>
-        <p data-i18n="open.rust.text">A new codebase on wgpu and Vulkan, not a fork, with the parts ported from the Second Life viewer credited file by file. It speaks to the servers exactly as they expect.</p>
-      </div>
-      <div class="card ocard">
-        <span class="ic teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg></span>
-        <h3 data-i18n="open.testers.title">Shaped by testers</h3>
-        <p data-i18n="open.testers.text">Report a bug in one click from the viewer, suggest a feature, or help translate it.</p>
-      </div>
-    </div>
-    <div class="card status">
-      <span class="chip violet" data-i18n="open.chip">Early access · 0.x</span>
-      <p data-i18n="open.status">Usable for exploring, chatting and testing. Some features still await validation on the main grid.</p>
-      <a class="btn btn-line btn-sm" href="https://discord.gg/TK4nbMGmKt"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span data-i18n="open.discord">Join the Discord</span></a>
-      <a class="btn btn-line btn-sm" href="https://github.com/Aurora-Viewer/Aurora-Viewer"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
-    </div>
-  </div>
-</section>
-
-<section id="help" class="sec">
-  <div class="wrap">
-    <div class="sec-top">
-      <div>
-        <p class="eyebrow" data-i18n="menu.label">Community and support</p>
-        <h2 class="display h2" data-i18n="help.title">Found a bug? Have an idea?</h2>
-      </div>
-      <a class="arrow-link" href="/support/" data-i18n="menu.faq">Help and FAQ →</a>
-    </div>
-    <div class="ruled ruled-4">
-      <div class="route">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 6V4M4 13h4M16 13h4M5 8l3 2M19 8l-3 2M5 19l3-2M19 19l-3-2"/></svg>
-        <h3 data-i18n="foot.bug">Report a bug</h3>
-        <p data-i18n="help.bug.text">Open a report on GitHub. In the viewer: <b>Report a bug</b>, in the top bar, the Help menu or the login screen.</p>
-        <a class="btn btn-primary" href="https://github.com/Aurora-Viewer/Aurora-Viewer/issues/new/choose" data-i18n="foot.bug">Report a bug</a>
-      </div>
-      <div class="route">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>
-        <h3 data-i18n="act.idea">Suggest a feature</h3>
-        <p data-i18n="help.idea.text">Post an idea on the feedback board, and vote for the ones you want next.</p>
-        <a class="btn btn-line" href="https://feedback.aurora-viewer.org" data-i18n="help.idea.btn">Open the feedback board</a>
-      </div>
-      <div class="route">
-        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-        <h3 data-i18n="help.ask.title">Ask the community</h3>
-        <p data-i18n="help.ask.text">Questions, photos, tests in progress: meet the team and the testers on Discord.</p>
-        <a class="btn btn-line" href="https://discord.gg/TK4nbMGmKt" data-i18n="open.discord">Join the Discord</a>
-      </div>
-      <div class="route">
-        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        <h3 data-i18n="help.code.title">Follow the code</h3>
-        <p data-i18n="help.code.text">Read the code, follow the work in progress and contribute. Every release and its notes are there too.</p>
-        <a class="btn btn-line" href="https://github.com/Aurora-Viewer/Aurora-Viewer"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span data-i18n="help.code.btn">Open GitHub</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="final">
-  <img class="final-bg" src="/assets/img/world-1280.webp" srcset="/assets/img/world-1280.webp 1280w, /assets/img/world-2560.webp 2560w" sizes="100vw" width="2556" height="1369" loading="lazy" alt="">
-  <div class="wrap">
-    <h2 class="display h2" data-i18n="final.title">Step into a smoother Second&nbsp;Life.</h2>
-    <p class="lead" data-i18n="final.lead">Free, open source, and ready for your next login.</p>
-    <div class="cta">
-      <a class="btn btn-primary btn-lg" href="/download/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5l5 -5"/><path d="M5 21h14"/></svg><span data-i18n="final.dl">Download Aurora Viewer</span></a>
-      <a class="btn btn-line btn-lg" href="https://github.com/Aurora-Viewer/Aurora-Viewer"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span data-i18n="final.gh">View on GitHub</span></a>
+      <p class="hero-more"><a class="arrow-link" href="/features/" data-i18n="explore.all">All the features →</a></p>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">
+<footer class="foot foot-slim">
   <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <a class="brand" href="/"><img src="/assets/img/logo.svg" width="26" height="26" alt=""><span>Aurora Viewer</span></a>
-        <p class="about" data-i18n="foot.about">A modern Second Life viewer, written in Rust.</p>
-      </div>
-      <nav class="fcol" aria-labelledby="f-product">
-        <h2 id="f-product" data-i18n="foot.product">Product</h2>
-        <a href="/download/" data-i18n="foot.download">Download</a>
-        <a href="/download/?os=windows">Windows</a>
-        <a href="/download/?os=linux">Linux</a>
-        <a href="/download/?os=macos">macOS</a>
-        <a href="/uninstall/" data-i18n="foot.uninstall">Uninstall</a>
-        <a href="https://github.com/Aurora-Viewer/Aurora-Viewer/releases" data-i18n="foot.notes">Release notes</a>
-        <a href="/#roadmap" data-i18n="foot.roadmap">Roadmap</a>
-      </nav>
-      <nav class="fcol" aria-labelledby="f-support">
-        <h2 id="f-support" data-i18n="menu.label">Community and support</h2>
-        <a href="https://github.com/Aurora-Viewer/Aurora-Viewer/issues/new/choose" data-i18n="foot.bug">Report a bug</a>
-        <a href="https://feedback.aurora-viewer.org" data-i18n="menu.feedback">Feedback board</a>
-        <a class="with-logo" href="https://discord.gg/TK4nbMGmKt"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>Discord</a>
-        <a href="/support/" data-i18n="foot.faq">Help and FAQ</a>
-      </nav>
-      <nav class="fcol" aria-labelledby="f-project">
-        <h2 id="f-project" data-i18n="foot.project">Project</h2>
-        <a class="with-logo" href="https://github.com/Aurora-Viewer/Aurora-Viewer"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span data-i18n="foot.source">Source code</span></a>
-        <a href="https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/docs/TRANSLATING.md" data-i18n="foot.translate">Translate</a>
-        <a href="https://github.com/Aurora-Viewer/Aurora-Viewer#contributing" data-i18n="foot.contribute">Contribute</a>
-        <a href="/privacy/" data-i18n="foot.privacy">Privacy</a>
-        <a href="/code-signing/" data-i18n="foot.signing">Code signing policy</a>
-        <a href="/ai-policy/" data-i18n="foot.ai">AI use policy</a>
-        <a href="/attributions/" data-i18n="nav.attributions">Attributions</a>
-      </nav>
-    </div>
-    <div class="legal">
-      <span data-i18n="foot.copy">© 2026 Aurora Viewer contributors · GPLv3</span>
-      <span data-i18n="foot.trademark">This software is not provided or supported by Linden Lab, the makers of Second Life. Second Life is a trademark of Linden Research, Inc.</span>
-    </div>
+    <nav class="slim-links" aria-label="Footer" data-i18n-aria="foot.nav">
+      <a href="/features/" data-i18n="nav.features">Features</a>
+      <a href="/news/" data-i18n="nav.news">News</a>
+      <a href="/support/" data-i18n="foot.faq">Help and FAQ</a>
+      <a href="/privacy/" data-i18n="foot.privacy">Privacy</a>
+      <a href="/code-signing/" data-i18n="foot.signing">Code signing policy</a>
+      <a href="/ai-policy/" data-i18n="foot.ai">AI use policy</a>
+      <a href="/attributions/" data-i18n="nav.attributions">Attributions</a>
+    </nav>
+    <p class="slim-legal"><span data-i18n="foot.copy">© 2026 Aurora Viewer contributors · GPLv3</span> · <span data-i18n="foot.trademark">This software is not provided or supported by Linden Lab, the makers of Second Life. Second Life is a trademark of Linden Research, Inc.</span></p>
   </div>
 </footer>
 <div class="fab pop">

@@ -5,7 +5,9 @@ The website of [Aurora Viewer](https://github.com/Aurora-Viewer/Aurora-Viewer), 
 It is a static site: no build step, no framework, no tracking.
 
 ```
-index.html               home page
+index.html               home page: one screen, the hero and a short footer
+features/index.html      features page: every part of the viewer, section by section
+news/index.html          news page: the latest news, and what is new in the current version
 download/index.html      download page: one system at a time, install steps, requirements
 support/index.html       community and support: report a bug, ideas, FAQ, guides
 privacy/, uninstall/,    policy pages, each written in English and French
@@ -18,10 +20,19 @@ assets/img/              screenshots, logo, icons, social preview
 CNAME                    custom domain for GitHub Pages
 ```
 
-Every page carries the same header (EN / FR, Discord, GitHub, the Community
-and support menu, Download), the same footer and the floating Help and
-feedback button. They are written out in each page: when you change one, change
-it in all of them.
+Every page carries the same header (EN / FR, Discord, GitHub, Download), the
+same footer and the floating Help and feedback button, which holds the help
+links: the header has no menu for them. They are written out in each page: when
+you change one, change it in all of them. The home page has a footer of its own, below.
+
+The home page is one screen, with nothing to scroll on a desktop: the hero, and
+under it a short footer (`foot-slim`: the links a phone has no menu for, the
+policies, the legal line) in place of the full one. Nothing else goes there, and
+nothing that makes it taller. A feature is described on the features page,
+in its section; the news and what is new in the current version are on the news
+page. All of these used to be sections of the home page: `site.js` sends a link
+to one of their old anchors (`/#photo`, `/#news`) to the page that has the
+section now.
 
 ## What updates by itself
 
@@ -45,9 +56,9 @@ it in all of them.
 - **The visitor's system.** The download page opens on the visitor's system
   (Windows when it cannot tell, for example on a phone) and marks it
   "Detected"; `?os=windows`, `?os=linux` or `?os=macos` picks one.
-- **News.** The home page reads `news/en.md` or `news/fr.md` from the viewer
+- **News.** The news page reads `news/en.md` or `news/fr.md` from the viewer
   repository, the same files as the login screen of the viewer, and shows the
-  three newest items. Write a news item once: it appears in both places.
+  twelve newest items. Write a news item once: it appears in both places.
 
 If the API cannot be reached, the pages keep the values written in their HTML.
 After a release, updating them there (version, date, links, file names, and the
