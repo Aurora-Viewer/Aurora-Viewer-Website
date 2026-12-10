@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "url": "/news/2026-12-10-welcome-to-the-aurora-blog/",
+    "date": "2026-12-10",
+    "title": "Welcome to the Aurora blog",
+    "summary": "Aurora Viewer now has a blog. Every week, we share what the team is working on: new features, progress, screenshots and videos.",
+    "cover": {
+      "src": "/news/media/snapshot-2026-12-10-094106-001-1d49a8dac945-800.webp",
+      "w": 800,
+      "h": 428
+    }
+  }
+]
