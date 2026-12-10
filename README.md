@@ -50,12 +50,14 @@ section now.
   open asks again when it is shown after that hour. An answer older than the
   version written in the page is ignored.
 - **`latest.json`.** The `Latest release` workflow
-  (`.github/workflows/latest-release.yml`) writes it every 15 minutes from the
-  GitHub API, once the release has its three downloads, and commits it when it
-  changed. Run it by hand from the Actions tab right after a release to skip the
-  wait. Being on this site, it still works for visitors whose GitHub API calls
-  are rate limited (shared addresses, VPNs, mobile networks) or blocked by a
-  privacy filter.
+  (`.github/workflows/latest-release.yml`) writes it from the GitHub API, once
+  the release has its three downloads, and commits it when it changed. Its
+  schedule asks for a run every 15 minutes, but GitHub runs it only a few times
+  a day: run it by hand from the Actions tab right after a release. Until then,
+  the pages still show the new release to the visitors whose own GitHub API
+  call answers: they ask both and keep the newest. Being on this site, the file
+  still works for visitors whose GitHub API calls are rate limited (shared
+  addresses, VPNs, mobile networks) or blocked by a privacy filter.
 - **The visitor's system.** The download page opens on the visitor's system
   (Windows when it cannot tell, for example on a phone) and marks it
   "Detected"; `?os=windows`, `?os=linux` or `?os=macos` picks one.
