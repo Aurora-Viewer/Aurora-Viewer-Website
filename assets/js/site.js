@@ -4,6 +4,20 @@
 (() => {
   'use strict';
 
+  // The home page used to hold every section: a link to one of their old anchors
+  // (aurora-viewer.org/#photo) follows the section to its page.
+  const MOVED = new Map([
+    ['performance', '/features/#performance'], ['photo', '/features/#photo'], ['sky', '/features/#sky'],
+    ['create', '/features/#create'], ['yours', '/features/#yours'], ['tour', '/features/#tour'],
+    ['roadmap', '/features/#roadmap'], ['community', '/features/#community'],
+    ['news', '/news/'], ['new', '/news/#new'], ['help', '/support/'], ['features', '/features/'],
+  ]);
+  const movedTo = /^\/(index\.html)?$/.test(location.pathname) && MOVED.get(location.hash.slice(1));
+  if (movedTo) {
+    location.replace(movedTo);
+    return;
+  }
+
   const REPO = 'Aurora-Viewer/Aurora-Viewer';
   const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=20`;
   // Same feed as the viewer's login screen (crates/aurora-viewer/src/links.rs, NEWS_FEED).
@@ -16,7 +30,7 @@
   // A new key drops the answers browsers kept before the files' names and checksums were kept too.
   const RELEASE_KEY = 'aurora-release-4';
   const NEWS_TTL = 30 * 60 * 1000;
-  const NEWS_SHOWN = 3;
+  const NEWS_SHOWN = 12;
 
   // Strings written by this script, in both languages.
   const STR = {
@@ -44,14 +58,10 @@
     'gh.label': 'Aurora Viewer sur GitHub',
     'discord.label': 'Aurora Viewer sur Discord',
     'menu.label': 'Communauté et aide',
-    'menu.discord': 'Discutez avec l’équipe et les testeurs',
     'menu.feedback': 'Boîte à idées',
-    'menu.feedback.sub': 'Proposez des fonctionnalités et votez pour elles',
-    'menu.bug': 'Ouvrez un signalement sur GitHub',
-    'menu.gh': 'Le code source, les versions et le travail en cours',
     'menu.faq': 'Aide et FAQ →',
     'fab.label': 'Aide et suggestions',
-    'fab.title': 'Comment pouvons-nous vous aider ?',
+    'fab.title': 'Comment vous aider ?',
     'act.idea': 'Proposer une fonctionnalité',
     'fab.discord': 'Demander sur Discord',
     'fab.gh': 'Le code source sur GitHub',
@@ -59,8 +69,8 @@
     'pill.before': 'La version',
     'pill.after': 'est sortie',
     'pill.notes': 'Nouveautés',
-    'hero.title': 'Second Life,<br>enfin fluide.',
-    'hero.lead': 'Un viewer Second Life moderne, écrit en Rust. Un rendu Vulkan, une interface apaisée, et le monde que vous connaissez déjà.',
+    'hero.title': 'Redécouvrez<br>Second Life.',
+    'hero.lead': 'Un viewer Second Life écrit en Rust. Un rendu Vulkan, une interface moderne, et le monde que vous connaissez déjà.',
     'dl.windows': 'Télécharger pour Windows',
     'dl.others': 'Linux et macOS',
     'hero.systems': 'Windows 10 / 11 · Linux x86-64 · macOS Apple Silicon',
@@ -157,11 +167,7 @@
     'dl.more.uninstall.text': 'Retirer le viewer et ses fichiers.',
     'dl.more.signing.text': 'Comment les versions sont construites et vérifiées.',
     'dl.audience': 'Aurora Viewer donne accès à tout Second Life, y compris aux régions et contenus classés Modéré et Adulte, selon ce que permet votre compte.',
-    'alt.world': 'Aurora Viewer dans un jardin sous les cerisiers, entre les tours d’une ville, avec les fenêtres Personnes, Contrôles, Lieux, Inventaire et Conversations ouvertes',
-    'float.load': 'Chargement en parallèle',
-    'float.load-sub': 'Textures et meshes décodés en arrière-plan',
-    'float.photo': 'Photos jusqu’en 8K',
-    'float.photo-sub': 'Filtres, effets, détourage',
+    'alt.world': 'Une rue enneigée de Second Life, vue dans Aurora Viewer : un avatar de dos, des arbres garnis de lumières et des devantures sous la neige',
     'stats.label': 'En bref',
     'stats.cores': 'Multicœur',
     'stats.threads': 'le travail réparti sur votre processeur pendant que la carte graphique dessine',
@@ -193,8 +199,11 @@
     'perf.m3.text': 'Une coupure réseau ne vous déconnecte plus : Aurora vous reconnecte là où vous étiez.',
     'perf.m4.title': 'Fait pour le matériel d’aujourd’hui',
     'perf.m4.text': 'Vulkan, Metal sur macOS, la carte graphique dédiée sur un portable, et l’upscaling AMD FSR 3.1 sur toutes les marques de cartes.',
-    'feat.eyebrow': 'Fonctionnalités',
+    'feat.essentials': 'L’essentiel',
     'feat.title': 'Tout ce que vous connaissez, repensé pour aujourd’hui.',
+    'explore.all': 'Toutes les fonctionnalités →',
+    'featp.lead': 'Rendu, interface, mode photo, outils de création : tout ce que fait Aurora, partie par partie.',
+    'featp.jump': 'Dans cette page',
     'feat.fast.title': 'Rapide, et fluide',
     'feat.fast.sub': 'Un viewer qui suit votre rythme.',
     'feat.fast.1': 'Téléportations instantanées dans une région ; les autres montrent une vraie progression',
@@ -252,7 +261,6 @@
     'gal.build': '<b>Construire et gérer son terrain.</b> Transformations précises, À propos du terrain, une fenêtre Région / Domaine complète et des profils riches.',
     'alt.login': 'L’écran de connexion d’Aurora sous une aurore, avec deux comptes d’avatar côte à côte et les actualités',
     'gal.login': '<b>Une nouvelle connexion.</b> Plusieurs avatars côte à côte, avec votre dernier lieu et les dernières actualités.',
-    'nav.photo': 'Photo',
     'photo.eyebrow': 'Mode photo',
     'photo.title': 'Un appareil photo entre vos mains.',
     'photo.lead': 'Le mode photo s’ouvre en plein écran sous un vrai viseur : un autofocus qui trouve les visages, des bagues pour la focale, l’ouverture et l’exposition, et un histogramme en direct. Cadrez, faites la mise au point, déclenchez.',
@@ -304,7 +312,6 @@
     'photo.quiet.text': 'Le déclencheur s’entend autour de vous et votre avatar prend la pose de la photo, comme dans le Legacy Viewer. Un seul réglage rend les deux discrets.',
     'photo.cam.title': 'Caméra libre, retardateur',
     'photo.cam.text': 'Orbite, libre ou à la première personne, et un retardateur de 2 ou 10 secondes pour prendre la pose.',
-    'nav.create': 'Créateurs',
     'create.eyebrow': 'Outils de création',
     'create.title': 'Créez, voyez, avant même d’envoyer.',
     'create.lead': 'Votre mesh Blender s’affiche dans le viewer pendant que vous le modifiez, un poser prépare vos photos articulation par articulation, et les outils de construction ne vous gênent plus.',
@@ -354,7 +361,6 @@
     'road.water.text': 'Vagues, écume, caustiques et sillages sortis de leur stade expérimental.',
     'road.updates.title': 'Mises à jour en un clic sur Mac',
     'road.updates.text': 'Windows et Linux installent leurs mises à jour sur place ; sur Mac, le viewer indique encore la nouvelle version.',
-    'news.eyebrow': 'Actualités',
     'news.title': 'Les dernières nouvelles d’Aurora.',
     'news.all': 'Toutes les notes de version',
     'open.eyebrow': 'Open source',
@@ -368,15 +374,8 @@
     'open.chip': 'Accès anticipé · 0.x',
     'open.status': 'Utilisable pour explorer, discuter et tester. Certaines fonctions attendent encore leur validation sur la grille principale.',
     'open.discord': 'Rejoindre le Discord',
-    'help.title': 'Un bug ? Une idée ?',
-    'help.bug.text': 'Ouvrez un signalement sur GitHub. Dans le viewer : <b>Signaler un bug</b>, dans la barre du haut, le menu Aide ou l’écran de connexion.',
-    'help.idea.text': 'Postez une idée dans la boîte à idées, et votez pour celles que vous voulez ensuite.',
     'help.idea.btn': 'Ouvrir la boîte à idées',
     'help.ask.title': 'Demandez à la communauté',
-    'help.ask.text': 'Questions, photos, tests en cours : retrouvez l’équipe et les testeurs sur Discord.',
-    'help.code.title': 'Suivez le code',
-    'help.code.text': 'Lisez le code, suivez le travail en cours et contribuez. Chaque version et ses notes s’y trouvent aussi.',
-    'help.code.btn': 'Ouvrir GitHub',
     'final.title': 'Entrez dans un Second&nbsp;Life plus fluide.',
     'final.lead': 'Libre, gratuit, et prêt pour votre prochaine connexion.',
     'final.dl': 'Télécharger Aurora Viewer',
@@ -388,6 +387,8 @@
     'foot.notes': 'Notes de version',
     'foot.roadmap': 'Feuille de route',
     'foot.project': 'Projet',
+    'foot.legal': 'Mentions légales',
+    'foot.nav': 'Pied de page',
     'foot.source': 'Code source',
     'foot.bug': 'Signaler un bug',
     'foot.translate': 'Traduire',
