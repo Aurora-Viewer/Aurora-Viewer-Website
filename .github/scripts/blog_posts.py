@@ -2,7 +2,8 @@
 
 Usage: python3 blog_posts.py <blog checkout> <site root> [--drafts]
 
-Reads <blog>/posts/*.json (written by Pages CMS, their form is <blog>/.pages.yml) and
+Reads <blog>/posts/*.json (written with the site's editor, /admin/: its form is
+admin/config.yml) and
 <blog>/media/, and writes in the site:
   news/<slug>/index.html   one page per published post, inside the header and footer of
                            news/index.html, so the pages follow a change made there
@@ -64,12 +65,13 @@ def slug_of(name, limit=80):
 
 # ---- The text of a post -------------------------------------------------------
 
-# The editor saves the text as HTML (.pages.yml: format html). Only what a post needs is
+# The editor saves the text as HTML (admin/config.yml: format html). Only what a post needs is
 # kept, so that a pasted page cannot bring scripts, styles or frames to the site.
 RENAME = {"h1": "h2", "h2": "h3", "h3": "h4", "h4": "h4", "h5": "h4", "h6": "h4",   # the page's h1 is the title
           "b": "strong", "i": "em", "del": "s", "strike": "s"}
 KEPT = {"p", "h2", "h3", "h4", "ul", "ol", "li", "blockquote", "pre", "code", "hr", "br",
-        "strong", "em", "u", "s", "a", "img", "table", "thead", "tbody", "tr", "th", "td"}
+        "strong", "em", "u", "s", "a", "img", "table", "thead", "tbody", "tr", "th", "td",
+        "figure", "figcaption"}
 VOID = {"br", "hr", "img"}
 # Dropped with everything inside; any other unknown element only loses its tags.
 DROPPED = {"script", "style", "iframe", "object", "template", "svg", "math", "noscript",
@@ -170,6 +172,10 @@ def is_blank(node):
     return all(is_blank(child) for child in node.children)
 
 
+def holds_picture(node):
+    return not isinstance(node, str) and (node.tag == "img" or any(holds_picture(item) for item in node.children))
+
+
 def video_id(node):
     """The video of a paragraph that is one YouTube link and nothing else."""
     if any(not isinstance(child, str) and child.tag not in ("a", "br") for child in node.children):
@@ -179,7 +185,11 @@ def video_id(node):
 
 
 def arrange(root, picture):
-    """Top level of the text: paragraphs around loose text, figures, tables that scroll, videos."""
+    """Top level of the text: paragraphs around loose text, figures, tables that scroll, videos.
+
+    A picture alone becomes a figure. The editor writes a picture that has a caption as a
+    figure already: it is kept with its caption, or left out with it when its picture is.
+    """
     def pictures(node):
         kept = []
         for child in node.children:
@@ -217,6 +227,8 @@ def arrange(root, picture):
             shown[0].tag == "img" or (shown[0].tag == "a" and only_picture(shown[0])))
 
     for child in root.children:
+        if not isinstance(child, str) and child.tag == "figcaption":
+            child.tag = "p"   # a caption that lost its figure
         framed = (not isinstance(child, str)
                   and (child.tag == "img" or (child.tag in ("a", "p") and only_picture(child))))
         if not framed and (isinstance(child, str) or child.tag in INLINE):
@@ -227,6 +239,11 @@ def arrange(root, picture):
             figure = Node("figure", {"class": "post-img"})
             figure.children = [child] if child.tag != "p" else [item for item in child.children if not is_blank(item)]
             blocks.append(figure)
+        elif child.tag == "figure":
+            if holds_picture(child):
+                child.attrs = {"class": "post-img"}
+                child.children = [item for item in child.children if not is_blank(item)]
+                blocks.append(child)
         elif child.tag == "table":
             box = Node("div", {"class": "table"})
             box.children = [child]
@@ -381,12 +398,13 @@ def read_posts(blog, drafts):
         if any(post["slug"] == slug for post in posts):
             note(f"Published post left out, another one has the same address: {path.name}")
             continue
+        french = data.get("fr") if isinstance(data.get("fr"), dict) else {}
         posts.append({
             "slug": slug, "date": date, "title": title,
             "summary": text_of(data.get("summary")), "cover": text_of(data.get("cover")),
             "body": text_of(data.get("body")),
-            "title_fr": text_of(data.get("title_fr")), "summary_fr": text_of(data.get("summary_fr")),
-            "body_fr": text_of(data.get("body_fr")),
+            "title_fr": text_of(french.get("title")), "summary_fr": text_of(french.get("summary")),
+            "body_fr": text_of(french.get("body")),
         })
     posts.sort(key=lambda post: (post["date"], post["slug"]), reverse=True)
     if unreadable:

@@ -531,6 +531,7 @@ html:not(.no-js) .code pre[data-distro-panel]:not(.is-on) { display: none; }
 .post .lead { margin-top: 18px; font-size: 19px; }
 .post figure { margin: 32px 0; }
 .post img { display: block; max-width: 100%; height: auto; border: 1px solid var(--hair); border-radius: 6px; }
+.post figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.5; text-align: center; }
 .post-body { margin-top: 36px; font-size: 17px; line-height: 1.7; }
 .post-body > :first-child { margin-top: 0; }
 .post-body li > p { margin: 0; }
