@@ -363,6 +363,12 @@
     'road.updates.text': 'Windows et Linux installent leurs mises à jour sur place ; sur Mac, le viewer indique encore la nouvelle version.',
     'news.title': 'Les dernières nouvelles d’Aurora.',
     'news.all': 'Toutes les notes de version',
+    'posts.title': 'Le blog d’Aurora.',
+    'posts.more': 'Plus d’articles',
+    // post.*: in the pages .github/scripts/blog_posts.py writes, not in a page of this repository.
+    'post.all': '← Toutes les actualités',
+    'post.video': 'Lire la vidéo',
+    'post.video.note': 'La vidéo est chargée depuis YouTube quand vous lancez la lecture.',
     'open.eyebrow': 'Open source',
     'open.title': 'Construit au grand jour, avec ses résidents.',
     'open.gpl.title': 'Libre, sous GPLv3',
@@ -513,6 +519,8 @@
     $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     renderRelease();
     loadNews();
+    renderDates();
+    renderPosts();
   }
 
   $$('[data-lang]').forEach((button) => button.addEventListener('click', () => {
@@ -738,6 +746,102 @@
     return row;
   }
 
+  // ---- Blog posts (news/posts.json and the pages of /news/, written by .github/scripts/blog_posts.py) ----
+
+  const longDate = (iso) => new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+  const isDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value);
+
+  // The date of a post's page follows the language.
+  function renderDates() {
+    $$('time[data-date]').forEach((el) => {
+      const iso = el.getAttribute('datetime');
+      if (isDate(iso)) el.textContent = longDate(iso);
+    });
+  }
+
+  const POSTS_STEP = 6;
+  let posts = [];
+  let postsShown = POSTS_STEP + 1; // The newest one is wide, then two rows of three.
+
+  function postCard(post, first) {
+    const card = document.createElement('a');
+    card.className = first ? 'pcard pcard-first' : 'pcard';
+    card.href = post.url;
+    if (post.cover && typeof post.cover.src === 'string') {
+      const img = document.createElement('img');
+      img.className = 'pcard-img';
+      img.src = post.cover.src;
+      img.width = post.cover.w;
+      img.height = post.cover.h;
+      img.alt = '';
+      img.decoding = 'async';
+      if (!first) img.loading = 'lazy';
+      card.append(img);
+    }
+    const body = document.createElement('div');
+    body.className = 'pcard-in';
+    const time = document.createElement('time');
+    time.dateTime = post.date;
+    time.textContent = longDate(post.date);
+    const title = document.createElement('h3');
+    title.textContent = (lang === 'fr' && post.title_fr) || post.title;
+    body.append(time, title);
+    const summary = (lang === 'fr' && post.summary_fr) || post.summary;
+    if (summary) {
+      const p = document.createElement('p');
+      p.textContent = summary;
+      body.append(p);
+    }
+    card.append(body);
+    return card;
+  }
+
+  function renderPosts() {
+    const box = document.querySelector('[data-posts]');
+    if (!box || !posts.length) return;
+    box.replaceChildren(...posts.slice(0, postsShown).map((post, i) => postCard(post, i === 0)));
+    const section = box.closest('[data-posts-sec]');
+    if (section) section.hidden = false;
+    const more = document.querySelector('[data-posts-more]');
+    if (more) more.parentElement.hidden = postsShown >= posts.length;
+  }
+
+  async function loadPosts() {
+    if (!document.querySelector('[data-posts]')) return;
+    try {
+      const response = await fetch('/news/posts.json', { cache: 'no-cache' });
+      if (!response.ok) return;
+      const list = await response.json();
+      posts = (Array.isArray(list) ? list : []).filter((post) => post
+        && typeof post.url === 'string' && post.url.startsWith('/news/')
+        && typeof post.title === 'string' && isDate(post.date));
+    } catch (_) {
+      return; // No list: the section stays hidden.
+    }
+    renderPosts();
+  }
+
+  $$('[data-posts-more]').forEach((button) => button.addEventListener('click', () => {
+    postsShown += POSTS_STEP;
+    renderPosts();
+  }));
+
+  // A video of a post: nothing is asked of YouTube before the visitor presses play.
+  document.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const play = event.target instanceof Element && event.target.closest('.video-play');
+    const box = play && play.closest('[data-video]');
+    if (!box || !/^[\w-]{11}$/.test(box.dataset.video)) return;
+    event.preventDefault();
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1`;
+    frame.title = play.textContent.trim();
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.replaceChildren(frame);
+  });
+
   // ---- A closer look: the tabs advance on their own until the visitor picks one ----
 
   const tour = document.querySelector('[data-tour]');
@@ -915,4 +1019,5 @@
 
   applyLanguage(pickLanguage());
   loadRelease();
+  loadPosts();
 })();
