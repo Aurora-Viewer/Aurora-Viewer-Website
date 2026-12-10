@@ -1,0 +1,116 @@
+# The form of the blog's editor (Sveltia CMS), at https://aurora-viewer.org/admin/.
+# The posts are files of the private Aurora-Viewer-Blog repository. What this form writes is
+# read by .github/scripts/blog_posts.py: a field renamed here is renamed there too.
+backend:
+  name: github
+  repo: Aurora-Viewer/Aurora-Viewer-Blog
+  branch: main
+  # The writer signs in with a token of their own GitHub account, limited to that repository.
+  auth_methods: [token]
+
+app_title: Aurora Viewer blog
+logo:
+  src: /assets/img/logo.svg
+site_url: https://aurora-viewer.org
+display_url: https://aurora-viewer.org/news/
+
+# Pictures stay in the blog repository; the script makes the ones the site shows.
+media_folder: /media
+public_folder: /media
+media_libraries:
+  all:
+    slugify_filename: true
+    max_file_size: 20000000
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2560
+        height: 2560
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    description: The articles of the news page. A post goes to the website when its **Published** switch is on.
+    folder: posts
+    format: json
+    extension: json
+    create: true
+    identifier_field: title
+    thumbnail: cover
+    # The file's name is the post's address on the site: it is set when the post is created.
+    slug:
+      template: '{{year}}-{{month}}-{{day}}-{{slug}}'
+      editable: [create]
+    # The state comes first, in bold or in italics: index.html shows it as a label.
+    summary: "{{published | ternary('**PUBLISHED**', '_DRAFT_')}} {{title}}"
+    table_columns:
+      - { field: published, label: Status }
+      - title
+      - { field: date, label: Date }
+      - { field: updated, label: Last modified }
+    sortable_fields:
+      - { field: date, label: Date, default_sort: desc }
+      - { field: updated, label: Last modified }
+      - title
+    view_filters:
+      - { label: Drafts, field: published, pattern: false }
+      - { label: Published, field: published, pattern: true }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        default: '{{now}}'
+        hint: Shown on the post. The newest post comes first.
+      - name: published
+        label: Published
+        widget: boolean
+        default: false
+        hint: 'Off: a draft, which only the team can see. On: the post goes to the website, within the next half hour.'
+      - name: summary
+        label: Summary
+        widget: text
+        required: false
+        hint: One or two sentences, shown under the title and in the list of news.
+      - name: cover
+        label: Cover image
+        widget: image
+        required: false
+        hint: A picture of your own (a screenshot of the viewer, for example).
+      - name: body
+        label: Text
+        widget: richtext
+        format: html
+        modes: [rich_text]
+        buttons: [bold, italic, underline, strikethrough, link, heading-two, heading-three, bulleted-list, numbered-list, quote]
+        editor_components: [image, table, hr]
+        hint: 'A video: paste its YouTube link alone on a line.'
+      - name: fr
+        label: French version (optional)
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: title, label: Title, widget: string, required: false }
+          - { name: summary, label: Summary, widget: text, required: false }
+          - name: body
+            label: Text
+            widget: richtext
+            format: html
+            required: false
+            modes: [rich_text]
+            buttons: [bold, italic, underline, strikethrough, link, heading-two, heading-three, bulleted-list, numbered-list, quote]
+            editor_components: [image, table, hr]
+      - name: updated
+        label: Last modified
+        widget: datetime
+        auto_now: true
+        readonly: true
+        required: false
+        hint: Set by itself each time the post is saved.

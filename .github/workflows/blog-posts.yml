@@ -1,0 +1,65 @@
+# Publishes the blog: the posts of the private Aurora-Viewer-Blog repository whose Published
+# switch is on become pages of /news/. A draft never leaves that repository, and this
+# workflow's log is public: the script does not print what may be a draft.
+name: Blog posts
+
+on:
+  schedule:
+    - cron: "11,26,41,56 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-posts
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # A read-only deploy key of the blog repository (README.md, "The blog").
+      HAS_KEY: ${{ secrets.BLOG_DEPLOY_KEY != '' }}
+    steps:
+      - name: Nothing to do without the key
+        if: env.HAS_KEY != 'true'
+        run: echo "The BLOG_DEPLOY_KEY secret is not set."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+
+      - name: Fetch the posts
+        if: env.HAS_KEY == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: Aurora-Viewer/Aurora-Viewer-Blog
+          ssh-key: ${{ secrets.BLOG_DEPLOY_KEY }}
+          path: .blog
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        if: env.HAS_KEY == 'true'
+        with:
+          python-version: "3.13"
+
+      - name: Write the posts' pages
+        if: env.HAS_KEY == 'true'
+        run: |
+          python -m pip install --quiet --disable-pip-version-check pillow==12.3.0
+          python .github/scripts/blog_posts.py .blog .
+
+      - name: Commit them when they changed
+        if: env.HAS_KEY == 'true'
+        run: |
+          # Only what the script writes: the blog's checkout (.blog) is never added.
+          git add --all -- news sitemap.xml
+          if git diff --cached --quiet; then
+            echo "The posts are up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "News: update the blog's posts"
+          # The Latest release workflow may have pushed in the meantime.
+          git push || { git pull --rebase && git push; }

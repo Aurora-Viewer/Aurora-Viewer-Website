@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aurora Viewer blog</title>
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+/* The list of posts shows each post's state as a label: green when it is published, grey when
+   it is a draft. In the table, the "published" column holds a check mark or nothing; in the
+   short list of a narrow screen, the summary (config.yml) opens with the state, in bold or in
+   italics. Without these rules the list still says it, as a check mark or a word. */
+[role="gridcell"][data-key="published"] > * { display: none; }
+[role="gridcell"][data-key="published"]::before,
+[role="row"] bdi > strong:first-child,
+[role="row"] bdi > em:first-child {
+  display: inline-block;
+  min-width: 7.6em;
+  padding: 0.2em 0.6em;
+  border-radius: 4px;
+  background: #5f6670;
+  color: #fff;
+  font-size: 0.7em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-align: center;
+}
+[role="gridcell"][data-key="published"]::before { content: "DRAFT"; }
+[role="gridcell"][data-key="published"]:has([role="img"])::before { content: "PUBLISHED"; }
+[role="gridcell"][data-key="published"]:has([role="img"])::before,
+[role="row"] bdi > strong:first-child { background: #1a7f4f; }
+[role="row"] bdi > strong:first-child,
+[role="row"] bdi > em:first-child { margin-right: 0.9em; vertical-align: 0.12em; }
+</style>
+</head>
+<body>
+<!-- The editor of the blog's posts: Sveltia CMS (MIT licence, https://github.com/sveltia/sveltia-cms),
+     at a fixed version: change the number below to take a newer one, and try the form again.
+     Its form is config.yml, beside this page. The README's "The blog" section says the rest. -->
+<script src="https://unpkg.com/@sveltia/cms@5.7.0/dist/sveltia-cms.js"></script>
+</body>
+</html>

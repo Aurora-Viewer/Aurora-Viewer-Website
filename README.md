@@ -7,7 +7,10 @@ It is a static site: no build step, no framework, no tracking.
 ```
 index.html               home page: one screen, the hero and a short footer
 features/index.html      features page: every part of the viewer, section by section
-news/index.html          news page: the latest news, and what is new in the current version
+news/index.html          news page: the blog's posts, the latest news, what is new in the current version
+news/<post>/, media/,    the blog, written by the Blog posts workflow: never edit them by hand
+news/posts.json
+admin/                   the blog's editor and its form, for the team
 download/index.html      download page: one system at a time, install steps, requirements
 support/index.html       community and support: report a bug, ideas, FAQ, guides
 privacy/, uninstall/,    policy pages, each written in English and French
@@ -59,6 +62,56 @@ section now.
 - **News.** The news page reads `news/en.md` or `news/fr.md` from the viewer
   repository, the same files as the login screen of the viewer, and shows the
   twelve newest items. Write a news item once: it appears in both places.
+- **The blog.** See below.
+
+## The blog
+
+The posts are written at <https://aurora-viewer.org/admin/>, an editor in the
+browser ([Sveltia CMS](https://github.com/sveltia/sveltia-cms), MIT licence): no
+Git for the writer. It keeps them in the private
+[Aurora-Viewer-Blog](https://github.com/Aurora-Viewer/Aurora-Viewer-Blog)
+repository, where a draft is seen by the team only. A post goes to the website
+when its **Published** switch is on.
+
+`admin/index.html` loads a fixed version of the editor and colours the Draft
+and Published labels of the list; `admin/config.yml` is the form (fields, list,
+pictures). The writer signs in with a token of their own GitHub account that
+reads and writes that repository only: the page is of no use without one. What
+the form writes is read by `.github/scripts/blog_posts.py`: a field changed in
+one is changed in the other.
+
+To try the form without signing in, serve this folder on localhost and open
+`/admin/` in Chrome or Edge: **Work with Local Repository** edits a clone of the
+blog repository on your disk.
+
+The `Blog posts` workflow (`.github/workflows/blog-posts.yml`) runs every 15
+minutes: it reads that repository with a read-only deploy key (the
+`BLOG_DEPLOY_KEY` secret; without it the workflow does nothing), runs
+`.github/scripts/blog_posts.py` and commits what changed. Run it by hand from
+the Actions tab to skip the wait. The script writes, and removes when a post is
+no longer published:
+
+- `news/<post>/index.html`, one page per post, at the address of the post's file
+  name. It takes the head, header and footer of `news/index.html`: change them
+  there, the posts follow at the next run.
+- `news/media/`, the pictures those posts use: at most 1600 pixels wide, as
+  WebP, without their metadata.
+- `news/posts.json`, the list the news page shows above the news.
+- the `/news/<post>/` lines of `sitemap.xml`.
+
+Only the editor's formatting reaches a page (headings, lists, quotes, links,
+tables, code, pictures of the blog's library and their captions); scripts, frames and pictures
+from other sites are left out. A YouTube link alone on a line becomes a player,
+which asks nothing of YouTube before the visitor presses play. A post withdrawn
+after it was published leaves the site, but stays in this repository's public
+history.
+
+To see a post before it is published, with a clone of the blog repository next
+to this one (`--drafts` shows the drafts too; do not commit what it writes):
+
+```bash
+python .github/scripts/blog_posts.py ../blog . --drafts
+```
 
 If the API cannot be reached, the pages keep the values written in their HTML.
 After a release, updating them there (version, date, links, file names, and the
