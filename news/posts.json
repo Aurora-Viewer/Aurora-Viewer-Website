@@ -1,5 +1,16 @@
 [
   {
+    "url": "/news/2026-12-18-aurora-0-9-15/",
+    "date": "2026-12-20",
+    "title": "Aurora 0.9.15: a living sea, fresh snow and the far horizon",
+    "summary": "Aurora 0.9.15 is above all steadier and faster: more than 360 fixes, more than 50 changes for speed, better on AMD, Intel and Mac, and a tool that builds your own DLSS viewer. Around them, a sea that follows the wind, fresh snow and land all the way to the horizon.",
+    "cover": {
+      "src": "/news/media/aurora-0-9-15-sea-674944af4b85-800.webp",
+      "w": 800,
+      "h": 450
+    }
+  },
+  {
     "url": "/news/2026-12-10-welcome-to-the-aurora-blog/",
     "date": "2026-12-10",
     "title": "Welcome to the Aurora blog",

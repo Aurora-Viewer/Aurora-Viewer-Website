@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" class="no-js" data-title-en="Aurora 0.9.15: a living sea, fresh snow and the far horizon | Aurora Viewer" data-title-fr="Aurora 0.9.15: a living sea, fresh snow and the far horizon | Aurora Viewer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Aurora Viewer blog">
+<meta property="article:published_time" content="2026-12-20">
+<title>Aurora 0.9.15: a living sea, fresh snow and the far horizon | Aurora Viewer</title>
+<meta name="description" content="Aurora 0.9.15 is above all steadier and faster: more than 360 fixes, more than 50 changes for speed, better on AMD, Intel and Mac, and a tool that builds your own DLSS viewer. Around them, a sea that follows the wind, fresh snow and land all the way to the horizon.">
+<meta name="theme-color" content="#070B1F">
+<link rel="canonical" href="https://aurora-viewer.org/news/2026-12-18-aurora-0-9-15/">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aurora Viewer">
+<meta property="og:title" content="Aurora 0.9.15: a living sea, fresh snow and the far horizon">
+<meta property="og:description" content="Aurora 0.9.15 is above all steadier and faster: more than 360 fixes, more than 50 changes for speed, better on AMD, Intel and Mac, and a tool that builds your own DLSS viewer. Around them, a sea that follows the wind, fresh snow and land all the way to the horizon.">
+<meta property="og:url" content="https://aurora-viewer.org/news/2026-12-18-aurora-0-9-15/">
+<meta property="og:image" content="https://aurora-viewer.org/news/media/aurora-0-9-15-sea-674944af4b85-1200.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/">
+      <img src="/assets/img/logo.svg" width="28" height="28" alt="">
+      <span>Aurora Viewer</span>
+    </a>
+    <nav class="links" aria-label="Main" data-i18n-aria="nav.label">
+      <a href="/features/" data-i18n="nav.features">Features</a>
+      <a href="/news/" aria-current="page" data-i18n="nav.news">News</a>
+      <a href="/attributions/" data-i18n="nav.attributions">Attributions</a>
+    </nav>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.label">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <a class="btn btn-line btn-sm social" href="https://discord.gg/TK4nbMGmKt" aria-label="Aurora Viewer on Discord" data-i18n-aria="discord.label"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span class="social-lbl">Discord</span></a>
+      <a class="btn btn-line btn-sm social" href="https://github.com/Aurora-Viewer/Aurora-Viewer" aria-label="Aurora Viewer on GitHub" data-i18n-aria="gh.label"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="social-lbl">GitHub</span></a>
+      <a class="btn btn-primary btn-sm" href="/download/" data-i18n="nav.download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="policy-page post-page">
+  <div class="wrap">
+    <p class="crumbs"><a href="/" data-i18n="crumb.home">Home</a> <span aria-hidden="true">/</span> <a href="/news/" data-i18n="nav.news">News</a></p>
+    <article class="policy post">
+<header class="post-head">
+<p class="post-date"><time datetime="2026-12-20" data-date>December 20, 2026</time></p>
+<h1 class="policy-title">Aurora 0.9.15: a living sea, fresh snow and the far horizon</h1>
+<p class="lead">Aurora 0.9.15 is above all steadier and faster: more than 360 fixes, more than 50 changes for speed, better on AMD, Intel and Mac, and a tool that builds your own DLSS viewer. Around them, a sea that follows the wind, fresh snow and land all the way to the horizon.</p>
+</header>
+<figure class="post-cover"><img src="/news/media/aurora-0-9-15-sea-674944af4b85-1600.webp" srcset="/news/media/aurora-0-9-15-sea-674944af4b85-800.webp 800w, /news/media/aurora-0-9-15-sea-674944af4b85-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 820px" width="1600" height="900" alt="" fetchpriority="high"></figure>
+<div class="post-body">
+<p>Aurora 0.9.15 is out, and it is a big one: more than 500 changes since 0.9.14, from 34 contributors. Most of them make Aurora steadier and faster: more than 360 fixes, and more than 50 changes made only for speed. Around them, the sea follows the wind, snow settles like fresh powder, the land goes on to the horizon and the world no longer pops in. Here are the highlights.</p>
+<h3>The heart of this release: more than 360 fixes</h3>
+<p>The new features are the visible part. Most of the work in 0.9.15 went into fixing what you told us about: more than 360 fixes since 0.9.14, about a hundred in the rendering and almost as many in the interface, the rest in the inventory, the network, avatars, building, the world, sound and chat. Here are the ones you are most likely to notice.</p>
+<h4>Fewer crashes</h4>
+<ul><li>37 fixes are about crashes, freezes and graphics card losses.</li><li>The old texture decoder, behind most of the texture crash reports, is gone: <a href="https://github.com/AlchemyViewer/pnj2k">pnj2k</a>, written by Rye for the Alchemy viewer, now decodes every texture. Thank you, Rye!</li><li>Recovering from a graphics card loss is steadier, and closing the viewer after one no longer crashes.</li><li>If a graphics setting leaves the window black, start Aurora with --safe: it opens on safe graphics and keeps your settings aside, to put them back later.</li><li>Crash reports name the processor, the memory, the graphics driver and every graphics option, so we can fix a crash without having to ask you.</li></ul>
+<h4>AMD and Intel graphics</h4>
+<ul><li>On integrated graphics (Intel, AMD, the Steam Deck), the code for ray tracing and sun shadows is no longer compiled into the shaders while they are off: about 20 % more frames per second, as measured on an Intel chip.</li><li>A VR runtime or a graphics driver layer that crashes while it opens the card (SteamVR with an AMD layer, for example) no longer crashes Aurora at every start: the next start opens without VR and says so.</li><li>When a graphics driver lacks a feature Aurora needs, the start now names the card, says what it lacks, and tells you to install the driver from the card's maker.</li><li>Graphics card hangs are told apart from faults, and the driver's own report is read after a loss, AMD with Mesa on Linux included, so the reports point at the right cause.</li><li><strong>FSR Frame Generation</strong>, AMD's frame interpolation, arrives as an experimental option on Windows and Linux: motion looks about twice as smooth.</li><li>Local textures up to 2048 × 2048 load on integrated graphics.</li></ul>
+<h4>Macs</h4>
+<ul><li>Apple <strong>MetalFX</strong> upscaling takes FSR's place, and MetalFX frame interpolation brings frame generation to the Mac (experimental).</li><li>The scene shaders are leaner on Apple GPUs, and FSR's passes and the final upscale cost about half what they did.</li><li>Ray tracing no longer costs an M5 Pro a fifth of each frame: from 27 to 35 frames per second in the same view.</li><li>Enhanced water draws 27 to 58 % more frames on an M2 Max, and Apple's shader compiler no longer crashes on its waves.</li><li>No more black screen after a change of graphics preset, and the startup splash shows instead of an empty window.</li><li>In Low Power Mode, Aurora draws 30 frames per second at most, so the battery lasts longer. As an experimental option, a hot Mac draws fewer frames to cool down.</li><li>Command-click works as a right click.</li></ul>
+<h4>Everywhere else</h4>
+<ul><li>Mainland regions that send no ground textures now draw the default ground, as the Second Life viewer does, instead of a flat colour.</li><li>A login that hangs can be cancelled from its progress.</li><li>On slow connections, Aurora asks the region for the same bandwidth as the Second Life viewer: fewer lost packets, avatars that load sooner and a steadier music stream.</li><li>Looping sounds keep playing when you cross into another region.</li></ul>
+<h3>Performance: a big step, and we are not done</h3>
+<p>Speed is our first priority. This release holds more than 50 changes made only for it, from the graphics card to the processor to the first start. Most were measured before and after, on the grid as well as in our test scenes, and they keep the same picture. Here is what they change for you.</p>
+<h4>Lighter on the graphics card</h4>
+<ul><li>Grass, reeds and foliage: up to 75 % less work for the graphics card, and up to 52 % more frames per second in a marsh.</li><li>Transparent faces: up to a third less, for up to 38 % more frames per second in busy scenes. Stacks of faint transparent faces cost up to 45 % less, and Exact transparency sorting is faster too.</li><li>Layered hair, fur and clothes cost less, and so do the shadows of rigged attachments.</li><li>Ray tracing: the indirect light runs up to 32 % faster on 4K screens, and the rays of the sun, the lamps and glass are cheaper.</li><li>Enhanced water draws faster, most of all on Macs.</li><li>The sky is no longer shaded behind the walls and buildings that hide it.</li></ul>
+<h4>Smoother on the processor</h4>
+<ul><li>On Intel processors with performance and efficiency cores (12th generation and later), two performance cores are kept for the frame, so it stays smooth while a busy region loads.</li><li>After a teleport into a crowd, the avatars around load with less weight on each frame, and crowds cost less to animate.</li><li>Driving or flying across many regions no longer slows the viewer down: the regions you left far behind are put to rest.</li><li>Large inventories no longer freeze the viewer when you wear or take off attachments, change outfits or receive items, even with the Inventory window open.</li><li>The mini-map shows the objects around you without costing frames, and the Preferences open without a hitch.</li></ul>
+<h4>Faster to load</h4>
+<ul><li>The first start of a new version takes 9 to 16 seconds on a fast PC, instead of up to 48: shaders compile once, for the settings you use, and an update only compiles the ones that changed.</li><li>Textures decode about 2.5 times faster with pnj2k, Rye's codec for the Alchemy viewer, and the textures in view load first.</li><li>When a lot loads at once, new textures arrive coarse first, then sharpen, so a crowded place shows sooner. It is automatic, and can be set in Preferences › Graphics.</li><li>Very detailed objects reach their full shape sooner, and coming back to a place reuses the work already done.</li><li>Arriving in a region you have never visited stalls less: room for its objects is made behind the teleport screen.</li><li>The viewer itself is about 50 MB smaller.</li></ul>
+<h4>New, and experimental</h4>
+<ul><li>Frame generation on Windows, Linux and Mac (above): motion looks much smoother where the graphics card limits the frame rate.</li><li>Mesh repair: Aurora can fix meshes whose levels of detail collapse a few metres away, and draw lighter versions of very dense meshes while they are small on screen.</li></ul>
+<h4>What comes next</h4>
+<p>This work goes on. More is already under review: faster first loads for very large inventories, more optimisations for Macs, a lighter Enhanced water, cheaper water reflections and mirrors, and steadier texture memory. If a place runs slowly for you, tell us where, on Discord or in a bug report: real places are how we find what to speed up next.</p>
+<h3>NVIDIA DLSS, built on your own PC</h3>
+<p>Aurora can draw the world with NVIDIA DLSS: super resolution on RTX cards, and frame generation on RTX 40 and 50 cards (experimental). DLSS is not in the downloads: NVIDIA's files come under NVIDIA's own licence, and the permission to ship them inside Aurora is not in place. So everyone builds their own DLSS viewer, for their own use.</p>
+<p>On Windows, the new <strong>DLSS Compiler/Updater</strong> does all of it for you. Save <a href="https://github.com/Aurora-Viewer/Aurora-Viewer/raw/main/scripts/aurora-dlss-updater.bat">aurora-dlss-updater.bat</a> (right-click › Save link as…) in a folder of its own, for example "Aurora DLSS" on your Desktop, and double-click it.</p>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-dlss-updater-34b5e573b35a-1109.webp" width="1109" height="622" alt="The DLSS Compiler/Updater in a terminal: the steps, the checks of the PC, what is new, and the progress of the build" loading="lazy" decoding="async"><figcaption>The DLSS Compiler/Updater checks your PC, lists what is new, then builds.</figcaption></figure>
+<ul><li>It asks which version you want: <strong>Stable</strong>, the latest release, or <strong>Dev</strong>, with the newest changes, which can be unstable.</li><li>It installs what your PC lacks (Git, the Visual Studio C++ tools, Rust and CMake), once you say yes.</li><li>Building got about five times faster in this release. The first build takes 20 minutes to an hour, depending on your PC and on the tools it has to install, and 15 to 25 GB of disk. An update takes 10 to 20 minutes, and less on a fast PC.</li><li>The build needs a lot of memory: 32 GB is best, and with 16 GB it is much slower.</li><li>The viewer goes in a viewer folder next to the .bat, with a shortcut. To update, run the .bat again, and decline the viewer's own update: it would install the official version, without DLSS.</li><li>Then choose NVIDIA DLSS in Preferences › Graphics › Anti-aliasing, accept NVIDIA's licence, and the viewer downloads NVIDIA's files itself.</li></ul>
+<p>Share the .bat with your friends, never the viewer it builds. On Linux, the <a href="https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/docs/DLSS.md">DLSS guide</a> explains how to build it.</p>
+<p>DLSS itself is steadier in this release: frame generation comes back after a graphics card recovery, no longer smears the scene into your avatar's head on a fast turn, and DLSS works with the viewer's own exposure.</p>
+<h3>A sea that follows the wind</h3>
+<p>With Enhanced water on, the sea now follows the wind. A breeze ruffles it; a gale raises long swells, with whitecaps that break on beaches and crash on rocks. Lakes and harbours stay calm, docks shelter the water around them, and boats ride the waves.</p>
+<p>Up close, the sun breaks into glints on the ripples, foam streaks the crests and spray flies off them as they break. Avatars splash as they walk, swim and jump in, and come out of the water wet, dripping until they dry.</p>
+<p>Everything is set in the new <strong>Sea</strong> page of the Aurora Weather window: which wind drives the sea, presets, the highest waves, and how wet avatars get. Enhanced water is still experimental and off by default: turn it on there to try it.</p>
+<p>In the rain, each drop on a puddle or on open water now sends out several rings, as real rain does.</p>
+<h3>Fresh snow, northern lights and wild weather</h3>
+<p>Lying snow looks like fresh powder. It piles up in drifts, keeps your footprints, and covers the ground, floors and roofs without the holes and floating sheets it used to show on furniture and trees. Deep snow also costs about half the graphics time it did.</p>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-snow-car-513192e676ff-1600.webp" width="1600" height="900" alt="A car in deep snow, with the track it left behind it" loading="lazy" decoding="async"><figcaption>Deep snow keeps the track of what goes through it.</figcaption></figure>
+<p>Snow now settles on avatars where each part of the body faces the sky, and slides off when it turns away. Worn animesh, such as ears, tails and wings, catch it too.</p>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-deep-snow-268b807d71c8-1600.webp" width="1600" height="900" alt="A wolf avatar in a fur coat, in deep snow, with its footprints behind" loading="lazy" decoding="async"><figcaption>Footprints in deep snow, and drifts on everything around.</figcaption></figure>
+<p>The northern lights were redrawn: soft, folded curtains, brightest along their lower edge, fading up into the night sky. A new colour choice, <strong>Aurora</strong>, gives them the teal and violet of our login screen.</p>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-northern-lights-7396486fba7c-1600.webp" width="1600" height="900" alt="Green curtains of northern lights in a starry sky, over snowy ruins" loading="lazy" decoding="async"><figcaption>The new northern lights, on a snowy evening.</figcaption></figure>
+<p>Rain and snow can take a colour and a thickness, for ash, acid or blood rain, and presets set the whole weather at once. The wind can also blow leaves, sand, paper, embers or dust around, and roll tumbleweeds. Like all of Aurora Weather, this is drawn on your screen only.</p>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-weather-9d0c4aeb0f25-1600.webp" width="1600" height="900" alt="The same avatar in the same place, under ash with embers, a dust storm and acid rain" loading="lazy" decoding="async"><figcaption>One place, three presets: Ash, Dust storm and Acid rain.</figcaption></figure>
+<h3>See further, without pop-in</h3>
+<p><strong>Far terrain</strong> takes the land to the horizon. Past the draw distance, the world no longer ends in fog: the coastlines, hills and mountains of the regions around are drawn from the world map. A region takes its real shape once you have visited it, and a second option adds simple copies of its buildings. Far terrain is experimental and off by default, in Preferences › Graphics.</p>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-far-terrain-d4ef95b6b970-1600.webp" width="1600" height="900" alt="A continent, its rivers, coasts and islands seen from high up, as far as the horizon" loading="lazy" decoding="async"><figcaption>Far terrain from high up: rivers, coasts and islands, far past the draw distance.</figcaption></figure>
+<p>Objects no longer pop. When an object changes its level of detail, the two shapes blend over a quarter of a second, and objects fade in and out at the draw distance and as they arrive. Both are on by default, in Preferences › Graphics.</p>
+<p>The world map is now a <strong>globe</strong>, under the real night sky, and going to a place flies there in an arc. Prefer it flat? Turn its Globe switch off. The map also moves more smoothly: pictures fade in, and a fast drag glides to a stop.</p>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-globe-a7a30d8b566f-1281.webp" width="1281" height="1027" alt="The world map as a globe, with the continents in the north, the night sky and the Moon behind" loading="lazy" decoding="async"><figcaption>The whole grid on a globe, with the Moon behind.</figcaption></figure>
+<p>It names the sectors of Second Life's main grid, too: 394 of them, from ATLAS Agni, the community atlas of Veyrn Ashrynthal (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Thank you, Veyrn! Closer in, faint lines show the borders between regions.</p>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-map-sectors-bd385a47beb4-1281.webp" width="1281" height="1027" alt="The world map over the mainland continents, with the names and outlines of the sectors" loading="lazy" decoding="async"><figcaption>The mainland and the sectors around it, each with its name.</figcaption></figure>
+<h3>A new mini-map</h3>
+<p>Almost everyone keeps the mini-map open, all the time. So it got a complete makeover.</p>
+<ul><li><strong>Buildings as they stand:</strong> every object is drawn as the ground it covers. A house reads as a house, a fence as a line around its garden, a mesh as its real footprint, holes included. Taller parts are lighter and cast a short shadow, and roofs lie over their floors.</li><li><strong>Your own floor first:</strong> what stands more than 2 m above you is a ghost, and what lies far below your feet fades, so you see the level you stand on.</li><li><strong>Marks you read at a glance:</strong> friends are gold, and every dot has a light ring and a dark rim, so it reads on sand, grass or water. Someone more than 7 m above or below you becomes an arrow pointing up or down, with the height in its tooltip.</li><li>Your own mark points where you are heading, whoever speaks in voice gets a ring, and residents glide to their new place instead of jumping.</li><li><strong>A map that stays on you:</strong> it follows your avatar while the camera does. When the camera goes elsewhere, the map follows it, and an arrow on its edge points back to you.</li><li>A north marker, a scale bar, and four buttons when the pointer is over it: zoom out, zoom in, north up, and the world map.</li><li>A parcel you cannot enter takes the colour of its reason (banned, group only, access list, pass for sale), with its icon in the middle.</li><li>Huge region surrounds no longer cover the map.</li><li>All of it costs no frames, even with a busy region in view: the shapes stay on the graphics card. The map of People › Near you has the same look.</li></ul>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-mini-map-4d1e888d7bce-1192.webp" width="1192" height="626" alt="Two mini-maps: buildings drawn as their footprints, residents as dots and arrows" loading="lazy" decoding="async"><figcaption>Left, a town, with residents above and below. Right, a busy venue, with three friends in gold.</figcaption></figure>
+<h3>Sounds that come through the door</h3>
+<p>A sound behind a wall is now heard the way it reaches you: a radio in the next room comes through the open door, a sound behind a hill comes over its crest. A lamp post or a car between you and a sound no longer muffles it like a wall.</p>
+<h3>A new login screen and a friendlier interface</h3>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-login-fb6c0090e9bf-1600.webp" width="1600" height="853" alt="The login screen: account cards in the middle, news on the right, northern lights behind" loading="lazy" decoding="async"><figcaption>The new login screen. Names and profile pictures are blurred for this post.</figcaption></figure>
+<ul><li>The login screen is cleaner: each account's card shows the last place you visited as its cover, the news open in a reader, and an update comes with a release splash.</li><li><strong>About Land</strong> is rebuilt around three pages: Overview, Manage and People. Manage keeps your changes until you save, so you can review them, put one back or undo a save.</li><li>One <strong>Import window</strong> for meshes, textures, materials, sounds and animations. It checks every item, offers one-click fixes and shows the price before anything is uploaded. MP3 files can be imported as sounds, too.</li><li><strong>Vehicle instruments</strong> for sailing, flying and driving: small tiles over the world that you can move, resize and keep in mouselook. They are in the wolf menu, under Vehicles.</li><li>Windows and bars have a scale each, and you choose which buttons the title bars show.</li><li>Drag a landmark or an environment from the inventory onto a bar, and it becomes a button. Saved interfaces are shared by all the accounts of your PC, and travel as notecards.</li><li>Windows slide partly off screen at the edges, as in Firestorm. As an option, a window you drag out of the viewer becomes a window of its own, for a second screen.</li><li><strong>LiveMesh</strong>, the live link with Blender and Maya, is now one compact window with three tabs: Objects, Avatar and Setup.</li><li>Your teleport history can come with you from another viewer.</li><li>Builders and scripters find their settings in Preferences › Build, as in Firestorm.</li></ul>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-about-land-27551d7c3a3f-926.webp" width="926" height="767" alt="The About Land window on its Overview page: area, land impact, who can do what, details" loading="lazy" decoding="async"><figcaption>About Land, on its Overview page.</figcaption></figure>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-import-387c58bee9b4-1285.webp" width="1285" height="769" alt="The Import window: a queue of five files, a material&#x27;s maps and its preview on a sphere" loading="lazy" decoding="async"><figcaption>The Import window, with a material in preview.</figcaption></figure>
+<figure class="post-img"><img src="/news/media/aurora-0-9-15-vehicle-instruments-5376667d0594-1482.webp" width="1482" height="710" alt="A car drifting in the snow, with tiles for speed, drift, navigation, radar and laps" loading="lazy" decoding="async"><figcaption>The vehicle instruments, on a drift through the snow.</figcaption></figure>
+<h3>Chat</h3>
+<ul><li>Objects can speak in <strong>chat bubbles</strong> above them, like residents, so greeters and vendors stand out at a glance (Preferences › Chat, off by default).</li><li>/whisper and /shout work in nearby chat, as in Firestorm.</li><li>Usernames can be hidden in chat, to show display names alone.</li><li>Unread conversations can pulse or glow in the Conversations list.</li></ul>
+<h3>Avatars</h3>
+<ul><li>A hover height of its own while you crouch.</li><li>Choose how other avatars look while they load: step by step, as the Aurora logo, or hidden until they are ready.</li><li>Ground sits that really sit on the ground: an automatic sit height that everyone sees, and a Dynamic ground sit that lets the legs follow a slope.</li></ul>
+<h3>Thank you</h3>
+<p>Thank you anakima, baddawge, Bruica, circuskid, ClifHofmann, dash-sl, Diviniity, DJQuadRocks, emmelinedevere, etherealkeshii, Gaalrauch, Glychd, iGao, Izusl, KanikaBreed, kiss-spicoli, KuraiKitsune, LunarSerenade, Marakiinfinity, Memekiller, MilkIsPrettyGood, novamcdowell, Nowalski, nybyl, p1u3o, pingledingle-tech, portghost-dev, PumpkinSpicePanda, RheaMercury, SmurfCat1234, taylb, trisskelia-sl and Varelion for your contributions, and everyone who tested the betas and told us what went wrong.</p>
+<p>A special thank you to Rye and the Alchemy viewer project for <a href="https://github.com/AlchemyViewer/pnj2k">pnj2k</a>, the texture codec Aurora now uses. It makes textures load faster, uploads look sharper, and it let us retire the decoder behind most of our texture crashes.</p>
+<p><a href="https://aurora-viewer.org/download/">Download Aurora 0.9.15</a>, or read <a href="https://github.com/Aurora-Viewer/Aurora-Viewer/releases/tag/v0.9.15">the full list of changes</a>. Ideas and votes are welcome on the <a href="https://feedback.aurora-viewer.org">feedback board</a>.</p>
+<hr>
+<p><em>Free to share. Bloggers, news sites and community groups are welcome to reuse this post: copy it whole or in part, translate it, and use its screenshots, under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> licence. Just credit Aurora Viewer and link to this page. The licence covers the text and the screenshots, not the Aurora Viewer name and logo, and anything made by Second Life residents that shows in a screenshot stays theirs.</em></p>
+</div>
+    </article>
+    <p class="post-end"><a class="arrow-link" href="/news/" data-i18n="post.all">← All news</a></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/logo.svg" width="26" height="26" alt=""><span>Aurora Viewer</span></a>
+        <p class="about" data-i18n="foot.about">A modern Second Life viewer, written in Rust.</p>
+      </div>
+      <nav class="fcol" aria-labelledby="f-product">
+        <h2 id="f-product" data-i18n="foot.product">Product</h2>
+        <a href="/features/" data-i18n="nav.features">Features</a>
+        <a href="/news/" data-i18n="nav.news">News</a>
+        <a href="/download/" data-i18n="foot.download">Download</a>
+        <a href="/uninstall/" data-i18n="foot.uninstall">Uninstall</a>
+      </nav>
+      <nav class="fcol" aria-labelledby="f-support">
+        <h2 id="f-support" data-i18n="menu.label">Community and support</h2>
+        <a href="https://github.com/Aurora-Viewer/Aurora-Viewer/issues/new/choose" data-i18n="foot.bug">Report a bug</a>
+        <a href="https://feedback.aurora-viewer.org" data-i18n="menu.feedback">Feedback board</a>
+        <a class="with-logo" href="https://discord.gg/TK4nbMGmKt"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>Discord</a>
+        <a href="/support/" data-i18n="foot.faq">Help and FAQ</a>
+      </nav>
+      <nav class="fcol" aria-labelledby="f-project">
+        <h2 id="f-project" data-i18n="foot.project">Project</h2>
+        <a class="with-logo" href="https://github.com/Aurora-Viewer/Aurora-Viewer"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span data-i18n="foot.source">Source code</span></a>
+        <a href="https://github.com/Aurora-Viewer/Aurora-Viewer/releases" data-i18n="foot.notes">Release notes</a>
+        <a href="/features/#roadmap" data-i18n="foot.roadmap">Roadmap</a>
+        <a href="https://github.com/Aurora-Viewer/Aurora-Viewer/blob/main/docs/TRANSLATING.md" data-i18n="foot.translate">Translate</a>
+        <a href="https://github.com/Aurora-Viewer/Aurora-Viewer#contributing" data-i18n="foot.contribute">Contribute</a>
+      </nav>
+      <nav class="fcol" aria-labelledby="f-legal">
+        <h2 id="f-legal" data-i18n="foot.legal">Legal</h2>
+        <a href="/privacy/" data-i18n="foot.privacy">Privacy</a>
+        <a href="/code-signing/" data-i18n="foot.signing">Code signing policy</a>
+        <a href="/ai-policy/" data-i18n="foot.ai">AI use policy</a>
+        <a href="/attributions/" data-i18n="nav.attributions">Attributions</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <span data-i18n="foot.copy">© 2026 Aurora Viewer contributors · GPLv3</span>
+      <span data-i18n="foot.trademark">This software is not provided or supported by Linden Lab, the makers of Second Life. Second Life is a trademark of Linden Research, Inc.</span>
+    </div>
+  </div>
+</footer>
+<div class="fab pop">
+  <div class="pop-panel fab-panel" id="fab-panel" hidden>
+    <p class="pop-title" data-i18n="fab.title">How can we help?</p>
+    <a class="pop-item" href="https://github.com/Aurora-Viewer/Aurora-Viewer/issues/new/choose"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 6V4M4 13h4M16 13h4M5 8l3 2M19 8l-3 2M5 19l3-2M19 19l-3-2"/></svg><span data-i18n="foot.bug">Report a bug</span></a>
+    <a class="pop-item" href="https://feedback.aurora-viewer.org"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-i18n="act.idea">Suggest a feature</span></a>
+    <a class="pop-item" href="https://discord.gg/TK4nbMGmKt"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span data-i18n="fab.discord">Ask on Discord</span></a>
+    <a class="pop-item" href="https://github.com/Aurora-Viewer/Aurora-Viewer"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span data-i18n="fab.gh">Source code on GitHub</span></a>
+    <a class="pop-foot" href="/support/" data-i18n="menu.faq">Help and FAQ →</a>
+  </div>
+  <button type="button" class="btn btn-primary fab-btn" aria-expanded="false" aria-controls="fab-panel" data-pop><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg><span class="fab-lbl" data-i18n="fab.label">Help and feedback</span></button>
+</div>
+<!-- /fab -->
+</body>
+</html>
