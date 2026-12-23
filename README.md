@@ -23,7 +23,7 @@ assets/img/              screenshots, logo, icons, social preview
 CNAME                    custom domain for GitHub Pages
 ```
 
-Every page carries the same header (EN / FR, Discord, GitHub, Download), the
+Every page carries the same header (EN / FR, Discord, GitHub, Hub, Download), the
 same footer and the floating Help and feedback button, which holds the help
 links: the header has no menu for them. They are written out in each page: when
 you change one, change it in all of them. The home page has a footer of its own, below.

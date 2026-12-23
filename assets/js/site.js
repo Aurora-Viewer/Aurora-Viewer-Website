@@ -57,6 +57,7 @@
     'lang.label': 'Langue',
     'gh.label': 'Aurora Viewer sur GitHub',
     'discord.label': 'Aurora Viewer sur Discord',
+    'hub.label': 'Aurora Hub : problèmes et idées',
     'menu.label': 'Communauté et aide',
     'menu.feedback': 'Boîte à idées',
     'menu.faq': 'Aide et FAQ →',

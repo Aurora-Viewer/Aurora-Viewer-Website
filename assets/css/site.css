@@ -603,7 +603,7 @@ html:not(.no-js) .code pre[data-distro-panel]:not(.is-on) { display: none; }
 @media (min-width: 981px) {
   #yours .side-shot { order: -1; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .social { width: 40px; padding: 0; }
   .social-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
@@ -678,6 +678,14 @@ html:not(.no-js) .code pre[data-distro-panel]:not(.is-on) { display: none; }
 }
 @media (max-width: 440px) {
   .nav .brand span { display: none; }
+  /* No room for every button: the help panel has the links to GitHub and Discord too. */
+  .nav .social-gh, .nav .hub svg { display: none; }
+}
+@media (max-width: 380px) {
+  .nav .social { display: none; }
+}
+@media (max-width: 340px) {
+  .nav .btn-sm { padding: 0 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
