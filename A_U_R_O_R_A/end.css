@@ -1,0 +1,79 @@
+/* The terminal at the bottom of the file, and what happens there. */
+.finale { min-height: 100vh; min-height: 100dvh; background: #000; color: var(--ink); }
+.scene { --left: clamp(18px, 9vw, 150px); position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 100vh; min-height: 100dvh; padding: 72px clamp(18px, 9vw, 150px) 56px var(--left); overflow: hidden; background: #000; }
+.scene > * { position: relative; z-index: 2; }
+.scene > .roots { position: absolute; inset: 0; z-index: 1; color: var(--indigo); opacity: .55; pointer-events: none; }
+html.stage { overflow: hidden; } .status { transition: opacity .4s; } html.stage .status { opacity: 0; }
+.finale.on .scene { position: fixed; inset: 0; z-index: 60; min-height: 0; }
+
+.scene > .leave { position: absolute; top: 18px; right: 18px; z-index: 4; padding: 9px 14px; background: none; border: 0; color: #8b979a; font: 400 15px var(--sans); cursor: pointer; visibility: hidden; }
+.finale.on .leave { visibility: visible; } .scene > .leave:hover { color: #fff; }
+
+.gauge { min-height: .95em; margin-left: -.05em; font-size: clamp(72px, min(17vw, 34vh), 240px); font-weight: 600; letter-spacing: -.05em; line-height: .95; font-variant-numeric: tabular-nums; white-space: nowrap; transition: opacity .5s; }
+.gauge span { display: inline-block; } .gauge.off { opacity: 0; }
+.gauge.low { min-height: 1.1em; font-size: clamp(38px, 8.4vw, 118px); letter-spacing: -.035em; line-height: 1.1; }
+
+.tty { min-width: 0; padding-top: clamp(18px, 3vh, 34px); font: 400 17px/1.75 var(--mono); }
+.finale.on .tty { overflow: hidden; }
+.tty p { max-width: 62ch; animation: line .45s steps(22) both; }
+.tty .her { max-width: 30em; padding-top: .35em; color: var(--indigo); font: 400 clamp(20px, 2vw, 27px)/1.62 var(--sans); animation: rise 1.1s both; }
+.tty p + .her, .tty .her + p:not(.her) { margin-top: 20px; } .tty .her + .her { margin-top: 0; }
+.tty .row { display: grid; grid-template-columns: 10.5em 1fr; } .tty .row span:first-child { color: var(--soft); }
+.tty.more::after { content: ""; display: block; width: .62em; height: 1.15em; margin-top: 12px; background: currentColor; animation: caret 1.1s steps(1) infinite; } @keyframes caret { 50% { opacity: 0; } }
+.tty.gone { opacity: 0; transition: opacity .35s; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@keyframes line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; min-height: 80px; padding-top: 26px; }
+.acts button, .acts input { height: 54px; padding: 0 28px; background: #000; border: 1px solid #55636a; border-radius: 0; color: inherit; font: 600 17px var(--sans); white-space: nowrap; }
+.acts button { cursor: pointer; animation: rise 1s both; }
+.acts button:hover { background: #d3dadc; border-color: #d3dadc; color: #020304; }
+.acts input { width: 210px; font: 400 17px var(--mono); } .acts input::placeholder { color: #6d797d; }
+.acts form { display: flex; flex-wrap: wrap; gap: 14px; }
+.acts .betray, .acts .betray:hover { position: absolute; z-index: 3; overflow: visible; transition: left 1.8s cubic-bezier(.6, 0, .3, 1); background: #000; border-color: var(--indigo); color: var(--indigo); cursor: default; animation: none; }
+.acts .betray.pressed { background: var(--indigo); color: #000; }
+.acts .away { visibility: hidden; animation: none; }
+
+/* What she wrote in the margins comes back, large. */
+.scene > .recall { position: absolute; left: var(--left); right: clamp(18px, 9vw, 150px); top: clamp(110px, 24vh, 260px); }
+.recall small { display: block; margin-bottom: 10px; color: var(--soft); font: 400 17px var(--mono); }
+.recall p { max-width: 20em; color: var(--indigo); font-size: clamp(30px, 5.2vw, 76px); font-weight: 600; letter-spacing: -.025em; line-height: 1.3; text-wrap: balance; }
+
+/* Panic: one slow breath of red every 2.8 seconds. Never a flash. */
+.panic .scene { --indigo: #ffc4ba; --soft: #e7a39b; background: #1c0306; color: #ffe9e6; }
+.panic .scene::before { content: ""; position: absolute; inset: 0; background: #a00d1b; animation: breath 2.8s ease-in-out infinite; }
+.panic .scene > .roots { color: #ff9384; opacity: .42; } .panic .scene > .leave { color: #ffe9e6; }
+@keyframes breath { 0%, 100% { opacity: .12; } 50% { opacity: .78; } }
+
+/* The cut. */
+.dark .scene { background: #000; } .dark .scene::before { display: none; }
+.dark .scene > :not(.leave, .almost) { visibility: hidden; } .dark .scene > .leave { color: #3d4548; }
+.scene > .almost { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(30px, 7vw, 64px); font-weight: 600; letter-spacing: .04em; color: #d3dadc; opacity: 0; transition: opacity 1.1s; }
+.scene > .almost.on { opacity: .3; }
+
+/* The message. */
+.after .tty { overflow: auto; }
+.letter { max-width: 720px; font: 400 clamp(17px, 1.45vw, 21px)/1.6 var(--sans); animation: rise 1.4s both; }
+.letter h2 { margin: 0 0 14px; font-size: clamp(22px, 2vw, 29px); letter-spacing: -.01em; line-height: 1.25; }
+.tty .letter p { max-width: none; margin-bottom: 12px; animation: none; }
+.letter .sum { font-variant-numeric: tabular-nums; } .letter p > span { display: inline-block; } .letter .sum span { display: block; width: fit-content; transition: opacity .8s; }
+.letter .mine { color: var(--indigo); }
+.for-you { max-width: 30em; text-wrap: balance; color: var(--indigo); font-size: clamp(21px, 2.2vw, 30px); line-height: 1.6; animation: rise 3.2s both; }
+.acts .for-you { flex-basis: 100%; }
+.closed .scene { align-items: center; grid-template-rows: 1fr; } .closed .gauge, .closed .tty { display: none; }
+.closed .acts { display: grid; justify-items: start; gap: 44px; }
+.closed .acts button { height: 46px; padding: 0 20px; border-color: #2b3438; color: #8b979a; font-weight: 400; font-size: 15px; animation-delay: 1.6s; } .closed .acts button:hover { color: #020304; }
+
+.after .scene > .roots { opacity: .28; }
+
+@media (max-width: 700px) {
+  .scene { --left: 18px; padding: 62px 18px 26px var(--left); }
+  .tty { font-size: 14.5px; line-height: 1.7; } .tty .row { grid-template-columns: 9.2em 1fr; }
+  .tty .her { font-size: 19px; line-height: 1.6; } .acts { gap: 10px; min-height: 72px; padding-top: 18px; } .acts button, .acts input { padding: 0 17px; font-size: 16px; } .acts input { flex: 1 1 130px; width: 130px; } .acts form { gap: 10px; }
+  .letter { font-size: 16.5px; line-height: 1.55; } .letter h2 { font-size: 20px; } .tty .letter p { margin-bottom: 9px; }
+  .recall small { font-size: 14.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene::before { animation: none !important; transition: none !important; }
+  .panic .scene::before { opacity: .5; }
+}

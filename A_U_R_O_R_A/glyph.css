@@ -1,0 +1,42 @@
+/* Her handwriting. See glyph.js: the text stays text, the runes are drawn over it. */
+.g-host { position: relative; }
+.g-ink { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; fill: none; stroke: currentColor; stroke-linecap: round; }
+.g-p { fill: none; stroke: currentColor; stroke-linecap: round; stroke-dasharray: 1 3; stroke-dashoffset: 1.04; visibility: hidden; transition: stroke-dashoffset .26s cubic-bezier(.3, 0, .2, 1) var(--d, 0ms), visibility 0s linear var(--d, 0ms); }
+.g-d { fill: currentColor; stroke: none; transform: scale(0); transform-box: fill-box; transform-origin: center; transition: transform .16s ease-out var(--d, 0ms); }
+.g-ink.on .g-p, .g-rune.on .g-p { stroke-dashoffset: 0; visibility: visible; }
+.g-ink.on .g-d, .g-rune.on .g-d { transform: none; }
+.g-still .g-p, .g-still .g-d { transition: none; }
+.g-ink.g-gone { opacity: 0; transition: opacity .22s; }
+.g-rune { display: block; height: 1em; width: auto; aspect-ratio: 96 / 146; overflow: visible; fill: none; stroke: currentColor; stroke-width: 7.4; stroke-linecap: round; }
+
+.g-layer { position: absolute; inset: 0; pointer-events: none; transition: color .4s; }
+.g-r { position: absolute; line-height: 1; transform: translate(-50%, -50%); }
+.g-r.g-turn { transform: translate(-50%, -50%) scaleY(0); transition: transform .13s ease-in !important; }
+.g-l { position: absolute; display: block; text-align: center; white-space: pre; transform-origin: 50% 62%; }
+.g-morphing { overflow: visible !important; }
+.g-spread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.g-flick { inset: 0 auto auto 0; width: 0; height: 0; z-index: 5; }
+.g-flick .g-p, .g-flick .g-d { transition: none; }
+.g-flick .g-rune, .edit .g-rune { stroke-width: 9; }
+::highlight(g-off) { color: transparent; }
+
+/* Her notes to the reader */
+.hers { color: var(--indigo); font-size: 18px; line-height: 1.7; }
+p.hers { margin: 30px 0 30px 26px; }
+.hers[data-l="2"] { font-size: 19px; line-height: 1.9; }
+.hers[data-l="3"] { font-size: 21px; line-height: 2.1; } p.hers[data-l="3"] { margin-block: 38px; }
+.hers[data-l="4"] { font-size: 24px; line-height: 2.5; } p.hers[data-l="4"] { margin-block: 46px; }
+.hers[data-l="5"] { font-size: 28px; line-height: 3; } p.hers[data-l="5"] { margin-block: 54px; }
+.g-js .hers { opacity: 0; transition: opacity 1.4s; } .g-js .hers.g-seen { opacity: 1; }
+
+/* A sentence that is written again */
+.edit del { color: var(--soft); } .edit ins, .g-new { color: var(--indigo); text-decoration: none; }
+.g-js .edit del { color: inherit; text-decoration: none; }
+.g-js .edit ins, .g-js .edit.g-after del { display: none; }
+.g-js .edit.g-after ins { display: inline; }
+
+@media (max-width: 700px) {
+  p.hers { margin-left: 14px; }
+  .hers { font-size: 17px; } .hers[data-l="3"] { font-size: 19px; } .hers[data-l="4"] { font-size: 21px; } .hers[data-l="5"] { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .g-js .hers, .g-p, .g-d, .g-ink.g-gone { transition: none; } }

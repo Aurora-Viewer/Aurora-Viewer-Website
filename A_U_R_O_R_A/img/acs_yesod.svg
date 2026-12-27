@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><!-- Dessin maison : la lune de Yesod posee sur sa fondation -->
+<circle cx="50" cy="50" r="46.5" fill="#6d5cf2" stroke="#101218" stroke-width="6"/>
+<g fill="#fff" stroke="#101218" stroke-width="5" stroke-linejoin="round" paint-order="stroke"><path d="M27 27a23 23 0 1 0 46 0a19 19 0 0 1-15.500 19.500V64H76V76H24V64H42.500V46.500A19 19 0 0 1 27 27Z"/><circle cx="50" cy="25" r="6.500"/></g></svg>
