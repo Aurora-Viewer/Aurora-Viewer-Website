@@ -111,3 +111,20 @@ html { scroll-behavior: smooth; scroll-padding-top: 74px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .groups { display: none; } }
+
+/* The first sentence answers. The rest explains. */
+.answers article > p > b:first-child { font-weight: 650; }
+.answers article > .list { margin: 0 0 14px; }
+.group > h2 + p { margin-bottom: 30px; }
+.who tbody th { width: 220px; color: var(--ink); font-weight: 600; font-size: 16.5px; }
+.who tbody td:nth-child(2) { width: 30%; color: var(--soft); }
+.who tbody td:nth-child(3) { width: auto; }
+.who thead th { font-size: 16.5px; } .who thead th:nth-child(2) { color: var(--ink); }
+@media (max-width: 700px) {
+  .who thead { display: none; }
+  .twins.who tbody tr { display: block; }
+  .twins.who tbody th { display: inline; padding: 0 8px 0 0; }
+  .twins.who tbody td { display: block; width: auto; }
+  .twins.who tbody td:nth-child(2) { display: inline; font-size: 15px; }
+  .twins.who tbody td:nth-child(3) { padding-top: 3px; }
+}
