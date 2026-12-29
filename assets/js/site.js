@@ -375,7 +375,7 @@
     'news.all': 'Toutes les notes de version',
     'posts.title': 'Le blog d’Aurora.',
     'posts.more': 'Plus d’articles',
-    // post.*: in the pages .github/scripts/blog_posts.py writes, not in a page of this repository.
+    // post.*: in the pages of the posts (news/.post.html and the first two).
     'post.all': '← Toutes les actualités',
     'post.video': 'Lire la vidéo',
     'post.video.note': 'La vidéo est chargée depuis YouTube quand vous lancez la lecture.',

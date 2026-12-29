@@ -16,9 +16,8 @@ index.html               home page: one screen, the hero and a short footer
 features/index.html      features page: every part of the viewer, section by section
 news/index.html          news page: the blog's posts, the latest news, what is new in the current version
 news/.post.html          the page of a post of the blog, with places the server fills
-news/<post>/, media/,    the first posts, written by the Blog posts workflow: never edit them by hand
+news/<post>/, media/,    the first two posts, from before the hub had a blog
 news/posts.json
-admin/                   the former editor of the blog and its form
 download/index.html      download page: one system at a time, install steps, requirements
 support/index.html       community and support: report a bug, ideas, FAQ, guides
 privacy/, uninstall/,    policy pages, each written in English and French
@@ -108,60 +107,14 @@ python ../aurora-hub/server/site-posts.py write posts <the copy>
 A post in Japanese has a page of its own, `/news/<post>/ja/`, with a link from
 one to the other.
 
-### The former editor
+### The first two posts
 
-It still works, until it is removed. A post that is in both places is the one of
-the hub.
-
-The posts are written at <https://auroraviewer.com/admin/>, an editor in the
-browser ([Sveltia CMS](https://github.com/sveltia/sveltia-cms), MIT licence): no
-Git for the writer. It keeps them in the private
-[Aurora-Viewer-Blog](https://github.com/Aurora-Viewer/Aurora-Viewer-Blog)
-repository, where a draft is seen by the team only. A post goes to the website
-when its **Published** switch is on.
-
-`admin/index.html` loads a fixed version of the editor and colours the Draft
-and Published labels of the list; `admin/config.yml` is the form (fields, list,
-pictures). The writer signs in with a token of their own GitHub account that
-reads and writes that repository only: the page is of no use without one. What
-the form writes is read by `.github/scripts/blog_posts.py`: a field changed in
-one is changed in the other.
-
-To try the form without signing in, serve this folder on localhost and open
-`/admin/` in Chrome or Edge: **Work with Local Repository** edits a clone of the
-blog repository on your disk.
-
-The `Blog posts` workflow (`.github/workflows/blog-posts.yml`) reads that
-repository with a read-only deploy key (the `BLOG_DEPLOY_KEY` secret; without it
-the workflow does nothing), runs `.github/scripts/blog_posts.py` and commits
-what changed. The blog repository starts it at each save of a post or a picture
-(its `Publish` workflow, with a token that can only start this repository's
-workflows): a published post is online a few minutes later. The schedule of the
-workflow is only a safety net, since GitHub runs a quarter-hour schedule of this
-repository a few times a day. It can also be run by hand from the Actions tab.
-The script writes, and removes when a post is no longer published:
-
-- `news/<post>/index.html`, one page per post, at the address of the post's file
-  name. It takes the head, header and footer of `news/index.html`: change them
-  there, the posts follow at the next run.
-- `news/media/`, the pictures those posts use: at most 1600 pixels wide, as
-  WebP, without their metadata.
-- `news/posts.json`, the list the news page shows above the news.
-- the `/news/<post>/` lines of `sitemap.xml`.
-
-Only the editor's formatting reaches a page (headings, lists, quotes, links,
-tables, code, pictures of the blog's library and their captions); scripts, frames and pictures
-from other sites are left out. A YouTube link alone on a line becomes a player,
-which asks nothing of YouTube before the visitor presses play. A post withdrawn
-after it was published leaves the site, but stays in this repository's public
-history.
-
-To see a post before it is published, with a clone of the blog repository next
-to this one (`--drafts` shows the drafts too; do not commit what it writes):
-
-```bash
-python .github/scripts/blog_posts.py ../blog . --drafts
-```
+`news/2026-12-10-welcome-to-the-aurora-blog/` and `news/2026-12-18-aurora-0-9-15/`
+were written before the hub had a blog. Their pages, their pictures in
+`news/media/` and their lines in `news/posts.json` and `sitemap.xml` are files of
+this repository. Nothing writes them any more: a change of the header or the
+footer is made in them by hand too. Once the hub has a post at the same address,
+the server shows the hub's, and these files can go.
 
 If the API cannot be reached, the pages keep the values written in their HTML.
 After a release, updating them there (version, date, links, file names, and the
