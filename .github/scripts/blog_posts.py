@@ -37,7 +37,7 @@ try:
 except ImportError:
     sys.exit("Pillow is needed for the pictures: python -m pip install pillow")
 
-SITE = "https://aurora-viewer.org"
+SITE = "https://auroraviewer.com"
 # Marks a page as written by this script: only those are replaced or removed.
 MARK = '<meta name="generator" content="Aurora Viewer blog">'
 MEDIA = "/media/"            # how the editor writes a picture of the blog's media/ folder
