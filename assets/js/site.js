@@ -81,7 +81,7 @@
     'dl.before.title': 'Avant d’installer',
     'dl.before.lead': 'Aurora fait quelques choses que le viewer de Linden Lab ne fait pas. Merci de les lire avant de télécharger :',
     'dl.before.links': '<b>Aperçus des liens.</b> Dans les messages privés et les chats de groupe, Aurora charge de lui-même l’aperçu d’un lien vers un site tiers connu, avant tout clic de votre part.',
-    'dl.before.updates': '<b>Mises à jour.</b> Aurora vérifie sur GitHub s’il existe une nouvelle version à chaque démarrage et pendant son fonctionnement. Une mise à jour obligatoire doit être installée sous 48 heures.',
+    'dl.before.updates': '<b>Mises à jour.</b> Aurora vérifie sur GitHub s’il existe une nouvelle version à chaque démarrage et pendant son fonctionnement. Une mise à jour obligatoire doit être installée dans le délai qu’Aurora affiche : 72 heures au plus, selon la version, et parfois tout de suite. Passé ce délai, vous ne pouvez plus vous connecter tant qu’elle n’est pas installée.',
     'dl.before.bridge': '<b>Pont LSL.</b> Par défaut, Aurora crée, scripte et porte lui-même un objet pont.',
     'dl.before.downloads': '<b>Téléchargements à la demande.</b> La prise en charge du web et des médias (environ 250 Mo) et le pack FFmpeg sont téléchargés depuis GitHub quand ils sont nécessaires.',
     'dl.before.crash': '<b>Rapports de plantage.</b> Un rapport de plantage est publié sous forme d’issue GitHub publique, sous votre propre compte GitHub. Par défaut, Aurora vous demande d’abord.',
