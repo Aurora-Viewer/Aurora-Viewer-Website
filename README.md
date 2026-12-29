@@ -141,7 +141,8 @@ language follows the browser, then the visitor's choice (EN / FR buttons), or
 ## Images
 
 Scene captures (`world`, `build-land`, `login`, `viewfinder`) are WebP in two
-widths (`name-1280.webp`, `name-2560.webp`), used through `srcset`; window
+widths (`name-1280.webp`, `name-2560.webp`; `login-1920.webp` for the login
+screen), used through `srcset`; window
 captures (`win-*.webp`) are single files at their native size, like
 `photo-looks.webp`, the photo filters panel (the viewer's
 `docs/screenshots/photo-looks.webp`). To replace one,
@@ -150,6 +151,10 @@ overwrite the files, keeping the names, and update the image's `width` and
 `.vf-lock` element is placed over the viewfinder's green AF point in percent
 of the picture: move it with a new capture. `og-image.jpg` (1200 × 630) is the
 preview shown when the link is shared.
+
+A picture never shows another resident's name, profile or messages, nor a region,
+a parcel or a store of the grid: take window captures in the viewer's demo mode
+(`AURORA_DEMO=1`), where everything is made up.
 
 ## Local preview
 
