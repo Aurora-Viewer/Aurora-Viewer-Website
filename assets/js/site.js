@@ -661,7 +661,7 @@
     });
   }
 
-  // ---- News (same Markdown files as the viewer's login screen) ---------------
+  // ---- News (same Markdown files as the viewer's login screen, and the news written in the hub) ----
 
   function parseNews(markdown) {
     const items = [];
@@ -707,6 +707,8 @@
     return items;
   }
 
+  // The news written in the page: they stay when the login screen's do not come.
+  const newsInPage = $$('[data-news] .nrow').map((row) => ({ date: row.querySelector('time').dateTime, row }));
   let newsRequest = 0;
   async function loadNews() {
     const box = document.querySelector('[data-news]');
@@ -719,11 +721,29 @@
       try {
         items = await fetchNews('en'); // A language without a file shows en.md, as in the viewer.
       } catch (__) {
-        return; // Keep the news written in the page.
+        items = [];
       }
     }
-    if (request !== newsRequest || !items.length) return;
-    box.replaceChildren(...items.slice(0, NEWS_SHOWN).map(newsCard));
+    if (request !== newsRequest) return;
+    // The news written in the hub have a page: one that the login screen links to is there once.
+    await postsLoaded;
+    if (request !== newsRequest) return;
+    const written = posts.filter((post) => post.kind === 'news');
+    // By its path alone: the link may carry ?lang= or the site's former address.
+    const page = (url) => url && new URL(url, location.href).pathname.replace(/\/?$/, '/');
+    const pages = new Set(written.map((post) => page(post.url)));
+    const rows = items.length
+      ? items.filter((item) => !pages.has(page(item.url))).map((item) => ({ date: item.date, row: newsCard(item) }))
+      : [...newsInPage];
+    // Each at its date, the oldest first: the login screen's keep their order.
+    written.reverse().forEach((post) => {
+      const summary = (lang === 'fr' && post.summary_fr) || post.summary;
+      const title = (lang === 'fr' && post.title_fr) || post.title;
+      const row = newsCard({ date: post.date, title, paragraphs: summary ? [summary] : [], url: post.url });
+      const at = rows.findIndex((other) => other.date && other.date <= post.date);
+      rows.splice(at < 0 ? rows.length : at, 0, { date: post.date, row });
+    });
+    if (rows.length) box.replaceChildren(...rows.slice(0, NEWS_SHOWN).map(({ row }) => row));
   }
 
   function newsCard(item) {
@@ -756,7 +776,7 @@
     return row;
   }
 
-  // ---- Blog posts (news/posts.json and the pages of /news/, written by .github/scripts/blog_posts.py) ----
+  // ---- Blog posts (news/posts.json and the pages of /news/: README.md, "The blog") ----
 
   const longDate = (iso) => new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
   const isDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value);
@@ -808,12 +828,13 @@
 
   function renderPosts() {
     const box = document.querySelector('[data-posts]');
-    if (!box || !posts.length) return;
-    box.replaceChildren(...posts.slice(0, postsShown).map((post, i) => postCard(post, i === 0)));
+    const articles = posts.filter((post) => post.kind !== 'news');
+    if (!box || !articles.length) return;
+    box.replaceChildren(...articles.slice(0, postsShown).map((post, i) => postCard(post, i === 0)));
     const section = box.closest('[data-posts-sec]');
     if (section) section.hidden = false;
     const more = document.querySelector('[data-posts-more]');
-    if (more) more.parentElement.hidden = postsShown >= posts.length;
+    if (more) more.parentElement.hidden = postsShown >= articles.length;
   }
 
   async function loadPosts() {
@@ -1027,7 +1048,7 @@
     }, 1600);
   }));
 
+  const postsLoaded = loadPosts(); // loadNews waits for it: some of the news are posts.
   applyLanguage(pickLanguage());
   loadRelease();
-  loadPosts();
 })();

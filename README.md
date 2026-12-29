@@ -15,9 +15,10 @@ It is a static site: no build step, no framework, no tracking.
 index.html               home page: one screen, the hero and a short footer
 features/index.html      features page: every part of the viewer, section by section
 news/index.html          news page: the blog's posts, the latest news, what is new in the current version
-news/<post>/, media/,    the blog, written by the Blog posts workflow: never edit them by hand
+news/.post.html          the page of a post of the blog, with places the server fills
+news/<post>/, media/,    the first posts, written by the Blog posts workflow: never edit them by hand
 news/posts.json
-admin/                   the blog's editor and its form, for the team
+admin/                   the former editor of the blog and its form
 download/index.html      download page: one system at a time, install steps, requirements
 support/index.html       community and support: report a bug, ideas, FAQ, guides
 privacy/, uninstall/,    policy pages, each written in English and French
@@ -69,10 +70,48 @@ section now.
   "Detected"; `?os=windows`, `?os=linux` or `?os=macos` picks one.
 - **News.** The news page reads `news/en.md` or `news/fr.md` from the viewer
   repository, the same files as the login screen of the viewer, and shows the
-  twelve newest items. Write a news item once: it appears in both places.
+  twelve newest items. Write a news item once: it appears in both places. The
+  posts of the hub of the kind **News** are in the same list, by date, each with
+  its page: they do not reach the login screen. A login item that links to such
+  a page is not shown twice.
 - **The blog.** See below.
 
 ## The blog
+
+The posts are written in Aurora Hub, in **Blog & News**. Every two minutes, the
+team's server asks the hub for the published ones, writes a page for each at
+`/news/<post>/` with its pictures, and adds them to `news/posts.json` and
+`sitemap.xml`. None of that comes into this repository. When the hub is away or
+says that it has no post, the site keeps those it has. The program is
+[`server/site-posts.py`](https://github.com/Aurora-Viewer/Aurora-Hub/blob/main/server/site-posts.py)
+in the hub's repository.
+
+How a post looks is decided here, in `news/.post.html` and `assets/css/site.css`.
+That page has the header and the footer of the others, and places to fill:
+
+| Place | What goes there |
+|---|---|
+| `{{title}}`, `{{summary}}`, `{{url}}`, `{{published}}`, `{{preview}}`… | text, in the head of the page |
+| `{{#articles}}` … `{{/articles}}` | once per language of the page: English, and French when there is one |
+| `{{language}}`, `{{kind}}`, `{{day}}`, `{{day_words}}`, `{{title}}`, `{{by}}` | text of that article, in its language |
+| `{{#cover}}`, `{{#others}}`, `{{#tags}}`, `{{#free}}` … | parts that are there only when the post has them |
+| `{{{html}}}`, `{{{picture}}}`, `{{{licence}}}` | HTML the program made |
+
+A place the program does not know makes the server refuse that version of the
+site and keep the one before: try a change first, on a copy of this folder.
+
+```bash
+python ../aurora-hub/server/site-posts.py take posts https://hub.auroraviewer.com
+python ../aurora-hub/server/site-posts.py write posts <the copy>
+```
+
+A post in Japanese has a page of its own, `/news/<post>/ja/`, with a link from
+one to the other.
+
+### The former editor
+
+It still works, until it is removed. A post that is in both places is the one of
+the hub.
 
 The posts are written at <https://auroraviewer.com/admin/>, an editor in the
 browser ([Sveltia CMS](https://github.com/sveltia/sveltia-cms), MIT licence): no
