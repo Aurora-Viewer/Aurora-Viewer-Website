@@ -432,6 +432,11 @@ html:not(.no-js) .code pre[data-distro-panel]:not(.is-on) { display: none; }
 .note h4 { margin: 0; font-size: 16px; font-weight: 600; }
 .note p { margin: 4px 0 0; color: var(--ink-soft); font-size: 15px; }
 .note .code { margin-bottom: 0; }
+.before-install h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.before-install ul { margin: 8px 0 0; padding-left: 20px; color: var(--ink-soft); font-size: 15px; }
+.before-install li { margin: 4px 0; }
+.before-install b { color: var(--ink); font-weight: 600; }
+.before-install p + p, .before-install ul + p { margin-top: 10px; }
 .side-card { border: 1px solid var(--hair-strong); border-radius: 6px; background: var(--navy-2); }
 .side-card.pad { padding: 20px; }
 .side-card h3 { margin: 0; font-size: 16px; font-weight: 600; }
