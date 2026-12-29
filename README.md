@@ -1,6 +1,13 @@
-# aurora-viewer.org
+# auroraviewer.com
 
-The website of [Aurora Viewer](https://github.com/Aurora-Viewer/Aurora-Viewer), served by GitHub Pages from the `main` branch.
+The website of [Aurora Viewer](https://github.com/Aurora-Viewer/Aurora-Viewer),
+at <https://auroraviewer.com>.
+
+The team's own server shows the `main` branch: it looks for a change every two
+minutes, so a merged pull request is online a few minutes later. It refuses a
+version that does not look like the site, and keeps the one before
+([how it works](https://github.com/Aurora-Viewer/Aurora-Hub/blob/main/docs/SERVER.md#the-website)).
+The former address, aurora-viewer.org, sends each page to the same page here.
 
 It is a static site: no build step, no framework, no tracking.
 
@@ -20,7 +27,6 @@ assets/js/site.js        language switch, latest release, news, window tour,
                          drop-down panels, the download page's system picker
 assets/fonts/            Inter 400 and 600 (SIL OFL, see LICENSE-Inter.txt), Latin subset
 assets/img/              screenshots, logo, icons, social preview
-CNAME                    custom domain for GitHub Pages
 ```
 
 Every page carries the same header (EN / FR, Discord, GitHub, Hub, Download), the
@@ -68,7 +74,7 @@ section now.
 
 ## The blog
 
-The posts are written at <https://aurora-viewer.org/admin/>, an editor in the
+The posts are written at <https://auroraviewer.com/admin/>, an editor in the
 browser ([Sveltia CMS](https://github.com/sveltia/sveltia-cms), MIT licence): no
 Git for the writer. It keeps them in the private
 [Aurora-Viewer-Blog](https://github.com/Aurora-Viewer/Aurora-Viewer-Blog)

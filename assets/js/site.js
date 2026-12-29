@@ -5,7 +5,7 @@
   'use strict';
 
   // The home page used to hold every section: a link to one of their old anchors
-  // (aurora-viewer.org/#photo) follows the section to its page.
+  // (auroraviewer.com/#photo) follows the section to its page.
   const MOVED = new Map([
     ['performance', '/features/#performance'], ['photo', '/features/#photo'], ['sky', '/features/#sky'],
     ['create', '/features/#create'], ['yours', '/features/#yours'], ['tour', '/features/#tour'],

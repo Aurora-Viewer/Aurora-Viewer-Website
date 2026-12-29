@@ -1,4 +1,4 @@
-# The form of the blog's editor (Sveltia CMS), at https://aurora-viewer.org/admin/.
+# The form of the blog's editor (Sveltia CMS), at https://auroraviewer.com/admin/.
 # The posts are files of the private Aurora-Viewer-Blog repository. What this form writes is
 # read by .github/scripts/blog_posts.py: a field renamed here is renamed there too.
 backend:
@@ -11,8 +11,8 @@ backend:
 app_title: Aurora Viewer blog
 logo:
   src: /assets/img/logo.svg
-site_url: https://aurora-viewer.org
-display_url: https://aurora-viewer.org/news/
+site_url: https://auroraviewer.com
+display_url: https://auroraviewer.com/news/
 
 # Pictures stay in the blog repository; the script makes the ones the site shows.
 media_folder: /media
