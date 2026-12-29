@@ -756,7 +756,7 @@
     return row;
   }
 
-  // ---- Blog posts (news/posts.json and the pages of /news/, written by .github/scripts/blog_posts.py) ----
+  // ---- Blog posts (news/posts.json and the pages of /news/: README.md, "The blog") ----
 
   const longDate = (iso) => new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
   const isDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value);
