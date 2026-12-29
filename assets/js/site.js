@@ -267,7 +267,7 @@
     'upd.1': 'Téléchargée en arrière-plan',
     'upd.2': 'Vérifiée avec son empreinte publiée',
     'upd.3': 'Annulée si quoi que ce soit échoue',
-    'alt.build': 'Construire dans Aurora : la fenêtre Construire à côté du profil d’un résident',
+    'alt.build': 'Construire dans Aurora : la fenêtre Construire, un cube sélectionné avec ses flèches, et la fenêtre Région / Domaine',
     'gal.build': '<b>Construire et gérer son terrain.</b> Transformations précises, À propos du terrain, une fenêtre Région / Domaine complète et des profils riches.',
     'alt.login': 'L’écran de connexion d’Aurora sous une aurore, avec deux comptes d’avatar côte à côte et les actualités',
     'gal.login': '<b>Une nouvelle connexion.</b> Plusieurs avatars côte à côte, avec votre dernier lieu et les dernières actualités.',
