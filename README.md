@@ -70,7 +70,10 @@ section now.
   "Detected"; `?os=windows`, `?os=linux` or `?os=macos` picks one.
 - **News.** The news page reads `news/en.md` or `news/fr.md` from the viewer
   repository, the same files as the login screen of the viewer, and shows the
-  twelve newest items. Write a news item once: it appears in both places.
+  twelve newest items. Write a news item once: it appears in both places. The
+  posts of the hub of the kind **News** are in the same list, by date, each with
+  its page: they do not reach the login screen. A login item that links to such
+  a page is not shown twice.
 - **The blog.** See below.
 
 ## The blog
